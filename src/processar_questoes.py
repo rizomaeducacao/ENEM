@@ -1,15 +1,14 @@
 """Processa as respostas dos microdados do ENEM e calcula,
-para cada questão, a proporção de respondentes por alternativa (A-E).
+para cada questão (cada posição do vetor TX_RESPOSTAS_XX), a proporção
+de respondentes por alternativa (A-E).
 
 Uso:
     python src/processar_questoes.py --ano 2023
 """
 
 import argparse
-import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -29,7 +28,7 @@ def encontrar_csv_participantes(ano_dir: Path) -> Path:
     candidatos = list(ano_dir.rglob("*.csv")) + list(ano_dir.rglob("*.CSV"))
     for c in candidatos:
         nome = c.name.lower()
-        if "participante" in nome or "dado" in nome:
+        if "participante" in nome or "dado" in nome or "resumo" in nome or "microdados" in nome:
             return c
     if candidatos:
         return candidatos[0]
@@ -40,21 +39,14 @@ def carregar_respostas(ano: int, data_dir: Path = DATA_DIR) -> pd.DataFrame:
     ano_dir = data_dir / str(ano)
     csv_path = encontrar_csv_participantes(ano_dir)
     print(f"[{ano}] Lendo {csv_path} ...")
-    df = pd.read_csv(csv_path, sep=";", encoding="latin-1", low_memory=False)
-    return df
-
-
-def colunas_respostas(df: pd.DataFrame) -> dict[str, list[str]]:
-    grupos = {area: [] for area in AREAS}
-    for col in df.columns:
-        col_u = col.upper()
-        for area in AREAS:
-            if col_u.startswith(f"TX_RESPOSTAS_{area}") or col_u.startswith(f"TX_GABARITO_{area}"):
-                continue
-        for area in AREAS:
-            if col_u.startswith(f"TX_RESPOSTAS_{area}"):
-                grupos[area].append(col)
-    return grupos
+    for sep in [";", ","]:
+        try:
+            df = pd.read_csv(csv_path, sep=sep, encoding="latin-1", low_memory=False)
+            if any(c.startswith("TX_RESPOSTAS") for c in df.columns):
+                return df
+        except Exception:
+            continue
+    raise ValueError(f"Não foi possível ler {csv_path}")
 
 
 def processar_ano(ano: int, data_dir: Path = DATA_DIR, output_dir: Path = OUTPUT_DIR) -> pd.DataFrame:
@@ -62,29 +54,30 @@ def processar_ano(ano: int, data_dir: Path = DATA_DIR, output_dir: Path = OUTPUT
     output_dir.mkdir(parents=True, exist_ok=True)
 
     resultados = []
-    grupos = colunas_respostas(df)
 
-    for area, cols in grupos.items():
-        if not cols:
+    for area in AREAS:
+        col_resp = f"TX_RESPOSTAS_{area}"
+        if col_resp not in df.columns:
             continue
-        cols = sorted(cols)
-        for i, col in enumerate(cols, start=1):
-            serie = df[col].astype(str).str.strip().str.upper()
-            total = len(serie)
+        resp = df[col_resp].astype(str).str.strip().str.upper()
+        n_questoes = resp.str.len().max()
+        for i in range(int(n_questoes)):
+            serie = resp.str[i]
+            serie = serie.where(serie.str.len() == 1)
+            total = int(serie.notna().sum())
             if total == 0:
                 continue
             linha = {
                 "ano": ano,
                 "area": area,
                 "area_nome": AREAS[area],
-                "questao": i,
-                "coluna": col,
+                "questao": i + 1,
                 "total_respondentes": total,
             }
             for letra in LETTERS:
-                linha[f"p_{letra}"] = float((serie == letra).mean())
+                linha[f"p_{letra}"] = float((serie == letra).sum() / total)
                 linha[f"n_{letra}"] = int((serie == letra).sum())
-            linha["p_sem_resposta"] = float((~serie.isin(LETTERS)).mean())
+            linha["p_sem_resposta"] = float((~serie.isin(LETTERS)).sum() / total)
             resultados.append(linha)
 
     res = pd.DataFrame(resultados)
