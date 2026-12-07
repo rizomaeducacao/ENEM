@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENEM · Banco de questões — seleção do professor</title>
+<link rel="stylesheet" href="selecionar.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="cabecalho-conteudo">
+    <h1>ENEM · Banco de questões</h1>
+    <p>Selecione as questões da sua prova: filtre por ano, matéria, assunto, habilidade, dificuldade e procure por palavras do comando, do texto base ou das alternativas. Dados: microdados públicos do INEP.</p>
+  </div>
+  <nav class="cabecalho-links">
+    <a href="index.html">Análise por questão →</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="painel-filtros" aria-label="Filtros">
+    <h2>Filtros</h2>
+
+    <label class="campo">
+      <span>Ano</span>
+      <select id="filtro-ano"></select>
+    </label>
+
+    <fieldset class="campo">
+      <legend>Matéria</legend>
+      <div id="filtro-areas" class="chips"></div>
+    </fieldset>
+
+    <label class="campo">
+      <span>Dificuldade (TRI)</span>
+      <select id="filtro-dificuldade">
+        <option value="">Todas</option>
+        <option value="facil">Fácil</option>
+        <option value="media">Média</option>
+        <option value="dificil">Difícil</option>
+      </select>
+    </label>
+
+    <label class="campo">
+      <span>Assunto / habilidade / competência</span>
+      <input id="filtro-assunto" type="search" placeholder="ex.: Segunda Guerra, inequações, H17…" autocomplete="off">
+    </label>
+
+    <label class="campo">
+      <span>Busca por palavra</span>
+      <input id="filtro-busca" type="search" placeholder="ano, número, comando, texto base, alternativa…" autocomplete="off">
+    </label>
+
+    <label class="campo">
+      <span>Ordenar por</span>
+      <select id="filtro-ordem">
+        <option value="padrao">Padrão (ano · área · número)</option>
+        <option value="facil">Mais fáceis primeiro</option>
+        <option value="dificil">Mais difíceis primeiro</option>
+        <option value="discriminacao">Maior discriminação primeiro</option>
+      </select>
+    </label>
+
+    <button id="limpar-filtros" type="button" class="botao-secundario">Limpar filtros</button>
+  </aside>
+
+  <main>
+    <div class="barra-resultado">
+      <p id="contador-resultado">Carregando…</p>
+      <button id="abrir-selecao" type="button" class="botao-primario">
+        Minha seleção (<span id="contador-selecao">0</span>)
+      </button>
+    </div>
+    <div id="lista-questoes" class="grade"></div>
+    <p id="sem-resultados" hidden>Nenhuma questão encontrada com esses filtros.</p>
+  </main>
+
+  <aside id="painel-selecao" class="painel-selecao" hidden aria-label="Minha seleção">
+    <div class="painel-selecao-topo">
+      <h2>Minha seleção</h2>
+      <button id="fechar-selecao" type="button" class="botao-icone" title="Fechar">×</button>
+    </div>
+    <p class="dica-selecao">Monte a prova do seu aluno e exporte o resultado em JSON.</p>
+    <ul id="lista-selecao"></ul>
+    <div class="painel-selecao-acoes">
+      <button id="exportar-selecao" type="button" class="botao-primario">Baixar JSON</button>
+      <button id="copiar-selecao" type="button" class="botao-secundario">Copiar JSON</button>
+      <button id="limpar-selecao" type="button" class="botao-secundario">Limpar</button>
+    </div>
+  </aside>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-conteudo" role="dialog" aria-modal="true">
+    <button id="fechar-modal" type="button" class="botao-icone modal-fechar" title="Fechar">×</button>
+    <section class="card" id="detalhe-enunciado">
+      <h2 id="detalhe-titulo">—</h2>
+      <div id="detalhe-metas" class="metas"></div>
+      <img id="detalhe-imagem" alt="" hidden>
+      <p id="detalhe-texto-base"></p>
+      <p id="detalhe-comando"></p>
+      <ul id="detalhe-alternativas"></ul>
+      <p><strong>Gabarito:</strong> <span id="detalhe-gabarito"></span></p>
+      <button id="detalhe-selecionar" type="button" class="botao-primario">＋ Adicionar à seleção</button>
+    </section>
+    <section class="card">
+      <h3>Parâmetros TRI (oficiais INEP)</h3>
+      <table id="detalhe-tri">
+        <tr><th>discriminação (a)</th><th>dificuldade (b)</th><th>chute (c)</th></tr>
+        <tr><td id="detalhe-tri-a"></td><td id="detalhe-tri-b"></td><td id="detalhe-tri-c"></td></tr>
+      </table>
+      <p id="detalhe-respondentes"></p>
+    </section>
+    <section class="card">
+      <h3>% de candidatos por alternativa</h3>
+      <canvas id="grafico-barras"></canvas>
+    </section>
+    <section class="card">
+      <h3>Mapa de proficiência — probabilidade de marcar cada alternativa</h3>
+      <canvas id="grafico-proficiencia"></canvas>
+    </section>
+  </div>
+</div>
+
+<script src="selecionar.js"></script>
+</body>
+</html>
