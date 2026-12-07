@@ -1,0 +1,76 @@
+{
+  "ano": 2023,
+  "area": "LC",
+  "area_nome": "Linguagens e Códigos",
+  "numero_na_prova": 42,
+  "co_item": 140942,
+  "comando": null,
+  "texto_base": null,
+  "alternativas": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": null
+  },
+  "gabarito": "B",
+  "imagem": {
+    "url_publica": null,
+    "arquivo_local": "dados/imagens/2023/LC/q42.png"
+  },
+  "tri": {
+    "a_discriminacao": 2.53674,
+    "b_dificuldade": 0.2806,
+    "c_chute": 0.1843
+  },
+  "total_respondentes": 442,
+  "proporcao_alternativas": {
+    "A": 0.205882,
+    "B": 0.156109,
+    "C": 0.187783,
+    "D": 0.201357,
+    "E": 0.248869
+  },
+  "proficiencia": [
+    {
+      "nota_media": 434.63,
+      "A": 0.247191,
+      "B": 0.258427,
+      "C": 0.191011,
+      "D": 0.146067,
+      "E": 0.157303
+    },
+    {
+      "nota_media": 499.29,
+      "A": 0.125,
+      "B": 0.159091,
+      "C": 0.227273,
+      "D": 0.170455,
+      "E": 0.318182
+    },
+    {
+      "nota_media": 534.26,
+      "A": 0.284091,
+      "B": 0.159091,
+      "C": 0.159091,
+      "D": 0.170455,
+      "E": 0.227273
+    },
+    {
+      "nota_media": 569.09,
+      "A": 0.238636,
+      "B": 0.102273,
+      "C": 0.193182,
+      "D": 0.227273,
+      "E": 0.238636
+    },
+    {
+      "nota_media": 615.24,
+      "A": 0.134831,
+      "B": 0.101124,
+      "C": 0.168539,
+      "D": 0.292135,
+      "E": 0.303371
+    }
+  ]
+}

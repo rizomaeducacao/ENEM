@@ -1,0 +1,76 @@
+{
+  "ano": 2023,
+  "area": "MT",
+  "area_nome": "Matemática",
+  "numero_na_prova": 45,
+  "co_item": 37441,
+  "comando": null,
+  "texto_base": null,
+  "alternativas": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": null
+  },
+  "gabarito": "B",
+  "imagem": {
+    "url_publica": null,
+    "arquivo_local": "dados/imagens/2023/MT/q45.png"
+  },
+  "tri": {
+    "a_discriminacao": 3.01304,
+    "b_dificuldade": 2.67185,
+    "c_chute": 0.08455
+  },
+  "total_respondentes": 427,
+  "proporcao_alternativas": {
+    "A": 0.145199,
+    "B": 0.222482,
+    "C": 0.297424,
+    "D": 0.163934,
+    "E": 0.166276
+  },
+  "proficiencia": [
+    {
+      "nota_media": 372.41,
+      "A": 0.162791,
+      "B": 0.197674,
+      "C": 0.232558,
+      "D": 0.27907,
+      "E": 0.116279
+    },
+    {
+      "nota_media": 453.24,
+      "A": 0.162791,
+      "B": 0.232558,
+      "C": 0.244186,
+      "D": 0.151163,
+      "E": 0.197674
+    },
+    {
+      "nota_media": 512.24,
+      "A": 0.214286,
+      "B": 0.22619,
+      "C": 0.27381,
+      "D": 0.095238,
+      "E": 0.190476
+    },
+    {
+      "nota_media": 597.95,
+      "A": 0.117647,
+      "B": 0.2,
+      "C": 0.388235,
+      "D": 0.105882,
+      "E": 0.188235
+    },
+    {
+      "nota_media": 700.17,
+      "A": 0.069767,
+      "B": 0.255814,
+      "C": 0.348837,
+      "D": 0.186047,
+      "E": 0.139535
+    }
+  ]
+}

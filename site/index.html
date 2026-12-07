@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENEM — Questões, TRI e distribuições</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>ENEM · análise por questão</h1>
+  <p>Proporção de alternativas, parâmetros TRI oficiais e curva por proficiência (estilo AIO). Dados: microdados públicos do INEP.</p>
+</header>
+<nav class="filtros">
+  <select id="ano"></select>
+  <select id="area"></select>
+  <select id="questao"></select>
+</nav>
+<main id="conteudo">
+  <section class="card" id="enunciado">
+    <h2 id="titulo-questao">—</h2>
+    <img id="imagem" alt="" hidden>
+    <p id="texto-base"></p>
+    <p id="comando"></p>
+    <ul id="alternativas"></ul>
+    <p><strong>Gabarito:</strong> <span id="gabarito"></span></p>
+  </section>
+  <section class="card">
+    <h3>Parâmetros TRI (oficiais INEP)</h3>
+    <table id="tri">
+      <tr><th>discriminação (a)</th><th>dificuldade (b)</th><th>chute (c)</th></tr>
+      <tr><td id="tri-a"></td><td id="tri-b"></td><td id="tri-c"></td></tr>
+    </table>
+    <p id="respondentes"></p>
+  </section>
+  <section class="card">
+    <h3>% de candidatos por alternativa</h3>
+    <canvas id="grafico-barras"></canvas>
+  </section>
+  <section class="card">
+    <h3>Alternativas por proficiência (estilo AIO)</h3>
+    <canvas id="grafico-linhas"></canvas>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

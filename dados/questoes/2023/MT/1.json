@@ -1,0 +1,76 @@
+{
+  "ano": 2023,
+  "area": "MT",
+  "area_nome": "Matemática",
+  "numero_na_prova": 1,
+  "co_item": 125935,
+  "comando": null,
+  "texto_base": null,
+  "alternativas": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": null
+  },
+  "gabarito": "E",
+  "imagem": {
+    "url_publica": null,
+    "arquivo_local": "dados/imagens/2023/MT/q1.png"
+  },
+  "tri": {
+    "a_discriminacao": 1.13247,
+    "b_dificuldade": 0.13877,
+    "c_chute": 0.19155
+  },
+  "total_respondentes": 427,
+  "proporcao_alternativas": {
+    "A": 0.051522,
+    "B": 0.196721,
+    "C": 0.217799,
+    "D": 0.142857,
+    "E": 0.388759
+  },
+  "proficiencia": [
+    {
+      "nota_media": 372.41,
+      "A": 0.093023,
+      "B": 0.244186,
+      "C": 0.302326,
+      "D": 0.127907,
+      "E": 0.22093
+    },
+    {
+      "nota_media": 453.24,
+      "A": 0.05814,
+      "B": 0.22093,
+      "C": 0.232558,
+      "D": 0.116279,
+      "E": 0.372093
+    },
+    {
+      "nota_media": 512.24,
+      "A": 0.047619,
+      "B": 0.214286,
+      "C": 0.166667,
+      "D": 0.119048,
+      "E": 0.452381
+    },
+    {
+      "nota_media": 597.95,
+      "A": 0.035294,
+      "B": 0.152941,
+      "C": 0.235294,
+      "D": 0.117647,
+      "E": 0.458824
+    },
+    {
+      "nota_media": 700.17,
+      "A": 0.023256,
+      "B": 0.151163,
+      "C": 0.151163,
+      "D": 0.232558,
+      "E": 0.44186
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 data/
 output/
+dados_itens/
 __pycache__/
 *.pyc
 .env

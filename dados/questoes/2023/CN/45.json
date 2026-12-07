@@ -1,0 +1,76 @@
+{
+  "ano": 2023,
+  "area": "CN",
+  "area_nome": "Ciências da Natureza",
+  "numero_na_prova": 45,
+  "co_item": 87721,
+  "comando": null,
+  "texto_base": null,
+  "alternativas": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": null
+  },
+  "gabarito": "D",
+  "imagem": {
+    "url_publica": null,
+    "arquivo_local": "dados/imagens/2023/CN/q45.png"
+  },
+  "tri": {
+    "a_discriminacao": 2.1809,
+    "b_dificuldade": 1.01182,
+    "c_chute": 0.20267
+  },
+  "total_respondentes": 427,
+  "proporcao_alternativas": {
+    "A": 0.201405,
+    "B": 0.248244,
+    "C": 0.215457,
+    "D": 0.156909,
+    "E": 0.175644
+  },
+  "proficiencia": [
+    {
+      "nota_media": 397.48,
+      "A": 0.22093,
+      "B": 0.22093,
+      "C": 0.174419,
+      "D": 0.22093,
+      "E": 0.151163
+    },
+    {
+      "nota_media": 457.21,
+      "A": 0.223529,
+      "B": 0.247059,
+      "C": 0.235294,
+      "D": 0.152941,
+      "E": 0.141176
+    },
+    {
+      "nota_media": 500.37,
+      "A": 0.223529,
+      "B": 0.247059,
+      "C": 0.188235,
+      "D": 0.141176,
+      "E": 0.2
+    },
+    {
+      "nota_media": 536.45,
+      "A": 0.188235,
+      "B": 0.294118,
+      "C": 0.223529,
+      "D": 0.141176,
+      "E": 0.152941
+    },
+    {
+      "nota_media": 602.82,
+      "A": 0.151163,
+      "B": 0.232558,
+      "C": 0.255814,
+      "D": 0.127907,
+      "E": 0.232558
+    }
+  ]
+}

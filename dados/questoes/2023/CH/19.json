@@ -1,0 +1,76 @@
+{
+  "ano": 2023,
+  "area": "CH",
+  "area_nome": "Ciências Humanas",
+  "numero_na_prova": 19,
+  "co_item": 141022,
+  "comando": null,
+  "texto_base": null,
+  "alternativas": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": null
+  },
+  "gabarito": "D",
+  "imagem": {
+    "url_publica": null,
+    "arquivo_local": "dados/imagens/2023/CH/q19.png"
+  },
+  "tri": {
+    "a_discriminacao": 3.83368,
+    "b_dificuldade": 0.79149,
+    "c_chute": 0.11063
+  },
+  "total_respondentes": 442,
+  "proporcao_alternativas": {
+    "A": 0.108597,
+    "B": 0.208145,
+    "C": 0.151584,
+    "D": 0.323529,
+    "E": 0.205882
+  },
+  "proficiencia": [
+    {
+      "nota_media": 425.48,
+      "A": 0.191011,
+      "B": 0.213483,
+      "C": 0.179775,
+      "D": 0.269663,
+      "E": 0.134831
+    },
+    {
+      "nota_media": 514.79,
+      "A": 0.113636,
+      "B": 0.170455,
+      "C": 0.181818,
+      "D": 0.340909,
+      "E": 0.193182
+    },
+    {
+      "nota_media": 549.75,
+      "A": 0.090909,
+      "B": 0.204545,
+      "C": 0.102273,
+      "D": 0.420455,
+      "E": 0.181818
+    },
+    {
+      "nota_media": 587.29,
+      "A": 0.079545,
+      "B": 0.227273,
+      "C": 0.181818,
+      "D": 0.329545,
+      "E": 0.181818
+    },
+    {
+      "nota_media": 640.31,
+      "A": 0.067416,
+      "B": 0.224719,
+      "C": 0.11236,
+      "D": 0.258427,
+      "E": 0.337079
+    }
+  ]
+}

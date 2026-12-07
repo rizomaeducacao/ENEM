@@ -1,52 +1,57 @@
-# ENEM Microdados — Análise de Questões e TRI (2009–2025)
+# ENEM — plataforma pública de questões (dados, site e API)
 
-Projeto para baixar, processar e analisar os microdados do ENEM (2009 a 2025),
-calculando para cada questão:
+Repositório público que consolida os microdados abertos do ENEM (INEP) em uma
+base por questão, com site clicável (GitHub Pages) e API JSON (Cloudflare Worker).
 
-- Proporção de respondentes por alternativa (A–E)
-- Parâmetros TRI: dificuldade (b), discriminação (a), acerto casual/chute (c)
-- Curvas caractéristiques por proficiência (theta): proporção de cada alternativa
-  em faixas de proficiência — no estilo dos gráficos de linha da AIO
+## O que cada questão tem (`dados/questoes/{ano}/{area}/{n}.json`)
 
-## Estrutura
+| Campo | Descrição |
+|---|---|
+| `numero_na_prova`, `co_item` | número no caderno e código oficial do item |
+| `comando`, `texto_base`, `alternativas`, `gabarito` | enunciado (alimentado à parte — o INEP não publica texto nos microdados) |
+| `imagem.url_publica` / `imagem.arquivo_local` | link permanente na internet + caminho local no zip |
+| `tri` | parâmetros TRI oficiais do INEP (a=discriminação, b=dificuldade, c=chute) |
+| `proporcao_alternativas` | % de todos os candidatos que marcaram cada alternativa |
+| `proficiencia` | bins de proficiência com % de cada alternativa dentro do bin (curva estilo AIO) |
 
-```
-ENEM/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── data/                  # microdados baixados (não versionados)
-├── output/                # resultados e gráficos gerados
-└── src/
-    ├── download_microdados.py   # baixa os microdados do INEP
-    ├── processar_questoes.py    # calcula proporções por alternativa
-    ├── tri_analysis.py          # estima parâmetros TRI (modelo 3PL)
-    ├── graficos_proficiencia.py # curvas por proficiência (estilo AIO)
-    └── main.py                  # orquestra todo o pipeline
-```
-
-## Como usar
+## Como alimentar
 
 ```bash
 pip install -r requirements.txt
 
-# 1. Baixar microdados de um ano (ex: 2023)
+# 1. baixa microdados do INEP e extrai
 python src/download_microdados.py --ano 2023
 
-# 2. Processar questões (proporções por alternativa)
-python src/processar_questoes.py --ano 2023
+# 2. coloca o ITENS_PROVA_2023.csv oficial em dados_itens/2023/
+# 3. gera os JSONs por questão
+python src/gerar_questoes.py --ano 2023
 
-# 3. Estimar parâmetros TRI
-python src/tri_analysis.py --ano 2023
-
-# 4. Gerar gráficos de proficiência por alternativa
-python src/graficos_proficiencia.py --ano 2023
-
-# Ou tudo de uma vez:
-python src/main.py --ano 2023
+# 4. (opcional) preenche comando/texto/alternativas/imagem em cada JSON
+# 5. gera/atualiza o índice
+python -c "import json,glob; i={}; [i.setdefault(str((q:=json.load(open(f)))['ano']),{}).setdefault(q['area'],[]).append(q['numero_na_prova']) for f in glob.glob('dados/questoes/*/*/*.json')]; json.dump(i, open('dados/questoes/indice.json','w'), ensure_ascii=False)"
 ```
 
-## Fonte dos dados
+Análise agregada (proporções, TRI estimado, gráficos PNG): `python src/main.py --ano 2023`
 
-Microdados oficiais do INEP:
-https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem
+## Site (GitHub Pages)
+
+`site/` é estático e o deploy é automático pelo workflow `.github/workflows/pages.yml`.
+URL depois do push: `https://rizomaeducacao.github.io/ENEM/`
+
+## API (Cloudflare Worker, grátis)
+
+`api/worker.js` faz proxy dos JSONs hospedados neste repositório:
+
+```
+GET /indice                              → índice completo
+GET /questao?ano=2023&area=CH&n=80       → uma questão (JSON)
+GET /questoes?ano=2023&area=CH           → todas as questões da área
+```
+
+Deploy: Cloudflare Dashboard → Workers → colar o código de `api/worker.js`.
+
+## Fonte
+
+Microdados oficiais e públicos do INEP: [dados abertos do ENEM](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem)
+(dados anonimizados, validados pela ANPD). A partir de 2024 o INEP separa
+participantes e resultados sem chave de ligação (LGPD).
