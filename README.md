@@ -1,4 +1,42 @@
-# ENEM — plataforma pública de questões (dados, site e API)
+# ENEM — base aberta de questões e psicometria
+
+> **Branch de desenvolvimento v2 (`codex/microdados-v2`)**. Os JSONs antigos em `dados/questoes/2023` são **dados de exemplo de uma amostra**, não estimativas nacionais. Não os utilizar para conclusões psicométricas; preservados apenas para compatibilidade com o protótipo anterior. A v2 usa o código oficial do item, a versão do caderno e o gabarito conferido por registro.
+
+## Pipeline v2
+
+```bash
+python -m pip install -r requirements-data.txt
+export PYTHONPATH=src
+
+# Testes automatizados (fixtures sintéticas, sem dados pessoais)
+python -m unittest discover -s tests -v
+
+# Download, processamento integral e validação por edição
+python -m enem_v2 extrair --ano 2023 --saida output/v2
+python -m enem_v2 validar --ano 2023 --saida output/v2 --exigir-inep
+
+# Alternativa: pacote local já baixado (proveniência local, requer validação)
+python -m enem_v2 extrair --ano 2025 --zip /caminho/microdados_enem_2025.zip
+```
+
+O workflow **ENEM v2 - Extrair microdados oficiais** usa máquinas do GitHub Actions. Na branch de desenvolvimento roda inicialmente 2023 e 2025 (esquemas antes/depois da separação dos resultados). A opção `historico` permite todas as 17 edições quando o workflow estiver disponível em Actions. Cada job usa apenas um pacote, lê CSV em lotes e conserva somente resultados agregados; nenhum microdado individual vai para o repositório. Os artefatos são mantidos por 14 dias para revisão; não há publicação automática no site principal.
+
+### Exportações v2
+
+- `output/v2/indice.json`: edições e estado de validação.
+- `output/v2/{ano}/manifest.json`: origem, SHA-256, cobertura, inconsistências.
+- `output/v2/{ano}/indice.json`: catálogo por área e código de item.
+- `output/v2/{ano}/{area}/{id}.json`: item, parâmetros A/B/C oficiais, posição em cada caderno, contagens e séries empíricas (1, 5, 10, 25 e 50 pontos).
+- `itens.csv`, `curvas.csv.gz`, `posicoes.csv.gz`: exportações em massa por ano.
+
+A proficiência 729, por exemplo, corresponde ao intervalo [729,730). O denominador da curva inclui A–E, branco e dupla marcação; item não apresentado é excluído. Faixas com menos de 30 apresentações são suprimidas. As curvas observadas não são calculadas por meio do parâmetro C: são frequências diretamente contadas. A CCI usa a escala latente (nota−500)/100.
+
+Veja a [metodologia e os critérios de qualidade](docs/metodologia-v2.md). Os campos de conteúdo textual e imagens ficarão pendentes até a vinculação conferida dos PDFs; não serão preenchidos por inferência.
+
+---
+
+## Protótipo legado (referência, não usar como base integral)
+
 
 Repositório público que consolida os microdados abertos do ENEM (INEP) em uma
 base por questão, com site clicável (GitHub Pages) e API JSON (Cloudflare Worker).

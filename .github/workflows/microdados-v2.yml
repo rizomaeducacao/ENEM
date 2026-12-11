@@ -1,0 +1,85 @@
+name: ENEM v2 - Extrair microdados oficiais
+on:
+  push:
+    branches: [codex/microdados-v2]
+    paths:
+      - ".github/workflows/microdados-v2.yml"
+      - "src/enem_v2/catalog.py"
+      - "src/enem_v2/source.py"
+      - "src/enem_v2/aggregate.py"
+      - "src/enem_v2/publish.py"
+      - "tests/test_enem_v2.py"
+      - "requirements-data.txt"
+  workflow_dispatch:
+    inputs:
+      escopo:
+        description: "Piloto (2023/2025) ou histórico 2009-2025"
+        required: true
+        type: choice
+        options: [piloto, historico]
+        default: piloto
+
+permissions:
+  contents: read
+
+env:
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-data.txt
+      - run: python -m unittest discover -s tests -v
+
+  planejar:
+    runs-on: ubuntu-latest
+    outputs:
+      anos: "${{ steps.anos.outputs.anos }}"
+    steps:
+      - id: anos
+        env:
+          ESCOPO: "${{ inputs.escopo || 'piloto' }}"
+        shell: bash
+        run: |
+          if [ "$ESCOPO" = "historico" ]; then
+            echo 'anos=[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'anos=[2023,2025]' >> "$GITHUB_OUTPUT"
+          fi
+
+  processar:
+    name: "ENEM ${{ matrix.ano }}"
+    needs: [testar, planejar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ano: "${{ fromJSON(needs.planejar.outputs.anos) }}"
+    env:
+      ANO: "${{ matrix.ano }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-data.txt
+      - name: Baixar e contar em lotes
+        run: python -m enem_v2 extrair --ano "$ANO" --saida output/v2 --temporario "$RUNNER_TEMP"
+      - name: Preservar somente saídas agregadas e relatório de auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "enem-v2-${{ matrix.ano }}"
+          path: output/v2/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Exigir origem oficial e cobertura suficiente
+        run: python -m enem_v2 validar --ano "$ANO" --saida output/v2 --exigir-inep
