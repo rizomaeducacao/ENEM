@@ -133,7 +133,7 @@ function renderList(){
   const info=node("button",null,"q-main");info.type="button";
   const title=q.printed!=null?"Questão "+q.printed+" · "+(q.co_item??q.id):"Item "+(q.co_item??q.id);
   info.append(node("strong",title));
-  const sub=node("div",null,"q-sub");sub.append(node("span",q.area+" · "+q.ano),node("span",q.habilidade!=null?"H"+String(q.habilidade).padStart(2,"0"):"Sem habilidade"),node("span",difficulty(q,pedagogy.scale)?fmt(difficulty(q,pedagogy.scale).score,1)+"/10":"b "+fmt(q.tri?.b_em_pontos_enem)));info.append(sub);
+  const sub=node("div",null,"q-sub");sub.append(node("span",q.area+" · "+q.ano),node("span",q.habilidade!=null?"H"+String(q.habilidade).padStart(2,"0"):"Sem habilidade"),node("span",(difficulty(q,pedagogy.scale)?fmt(difficulty(q,pedagogy.scale).score,1)+"/10 · ":"")+"TRI "+fmt(q.tri?.b_em_pontos_enem,1),"q-difficulty-pair"));info.append(sub);
   if(searchMode==="ai"&&aiScores?.has(key(q)))info.append(node("small","Afinidade semântica "+aiScores.get(key(q)).toFixed(2).replace(".",","),"q-semantic"));
   const d=difficulty(q,pedagogy.scale);if(d){const badge=node("span",d.label,"difficulty-badge");badge.style.setProperty("--difficulty-color",d.color);info.append(badge)}
   const skill=skillText(q,pedagogy.matrix);if(skill){const h=node("span",skill,"q-skill-text");h.title=skill;info.append(h)}
@@ -179,7 +179,7 @@ function renderDetail(e){
  set("detail-info",["CO_ITEM "+(q.co_item??"—"),q.habilidade!=null?"Habilidade "+q.habilidade:null,q.gabarito?"Gabarito "+q.gabarito:null,q.anulado_ou_abandonado?"Anulado / abandonado":null].filter(Boolean).join(" · "));
  const skill=skillText(q,pedagogy.matrix),d=difficulty(q,pedagogy.scale);
  set("skill-code",q.habilidade!=null?"H"+String(q.habilidade).padStart(2,"0"):"—");set("skill-text",skill||"Texto oficial não disponível para este item.");$("skill-source").href=pedagogy.matrix?.fonte||"https://download.inep.gov.br/enem/outros_documentos/enem_matriz_referencia.pdf";
- set("detail-b",d?fmt(d.score,1)+"/10":"—");set("detail-difficulty-label",d?d.label:"Sem dificuldade válida");set("detail-raw-b","b "+fmt(q.tri?.b_em_pontos_enem));
+ set("detail-b",d?fmt(d.score,1)+"/10":"—");set("detail-difficulty-label",d?d.label:"Sem dificuldade válida");set("detail-raw-b",fmt(q.tri?.b_em_pontos_enem,1));
  $("detail-difficulty-meter").style.setProperty("--fill",d?d.score*10+"%":"0%");$("detail-difficulty-meter").style.setProperty("--diff",d?.color||"#bbb");
  set("detail-scale-note",d?"0–10: mínimo "+fmt(d.min)+" e máximo "+fmt(d.max)+" de b em "+AREAS[q.area]+". O nível qualitativo usa os quintis dessa área."+(d.reference?" Parâmetro de referência, ainda não validado.":"")+(d.clamped?" Valor fora do intervalo validado, limitado à escala.":""):"Dificuldade de 0 a 10 indisponível para este item.");
  set("detail-acc",q.percentual_acerto==null?"—":fmt(q.percentual_acerto,1)+"%");set("detail-n",q.total_respondentes!=null?fmt(q.total_respondentes)+" apresentações":"Sem amostra publicada");set("detail-a",fmt(q.tri?.a_discriminacao,3));set("detail-c",pct(q.tri?.c_chute));
@@ -258,7 +258,7 @@ function renderCart(){
  set("ready-count",n?ready+"/"+n+" com conteúdo":"0 questões");$("open-format").disabled=!n;$("open-data").disabled=!n;$("clear-exam").disabled=!n;
  renderMetrics(items);
  $("exam-list").replaceChildren(...items.map((e,i)=>{
-  const q=e.question,c=e.content,li=node("li",null,"exam-row");li.draggable=true;li.dataset.index=i;const handle=node("span","⋮⋮","drag-handle");handle.setAttribute("aria-hidden","true");const b=node("button",null,"exam-row-main");b.type="button";b.append(node("strong",q.ano+" · "+q.area+" · "+(q.printed!=null?"Q"+q.printed:"#"+(q.co_item??q.id))),node("small",(difficulty(q,pedagogy.scale)?fmt(difficulty(q,pedagogy.scale).score,1)+"/10 · "+difficulty(q,pedagogy.scale).label:"b "+fmt(q.tri?.b_em_pontos_enem))+" · "+statusContent(c)));const diff=node("span",null,"row-diff");const d=difficulty(q,pedagogy.scale);if(d){diff.style.setProperty("--diff",d.color);diff.style.setProperty("--amount",d.score*10+"%");b.append(diff)};b.onclick=()=>openQuestion(q,true);
+  const q=e.question,c=e.content,li=node("li",null,"exam-row");li.draggable=true;li.dataset.index=i;const handle=node("span","⋮⋮","drag-handle");handle.setAttribute("aria-hidden","true");const b=node("button",null,"exam-row-main");b.type="button";b.append(node("strong",q.ano+" · "+q.area+" · "+(q.printed!=null?"Q"+q.printed:"#"+(q.co_item??q.id))),node("small",(difficulty(q,pedagogy.scale)?fmt(difficulty(q,pedagogy.scale).score,1)+"/10 · ":"")+"TRI "+fmt(q.tri?.b_em_pontos_enem,1),"exam-row-difficulty"),node("small",(difficulty(q,pedagogy.scale)?difficulty(q,pedagogy.scale).label+" · ":"")+statusContent(c)));const diff=node("span",null,"row-diff");const d=difficulty(q,pedagogy.scale);if(d){diff.style.setProperty("--diff",d.color);diff.style.setProperty("--amount",d.score*10+"%");b.append(diff)};b.onclick=()=>openQuestion(q,true);
   const actions=node("div",null,"reorder-actions");for(const [label,fn,dis,aria] of [["↑",()=>move(i,i-1),i===0,"Subir questão"],["↓",()=>move(i,i+1),i===n-1,"Descer questão"],["×",()=>removeAt(i),false,"Remover questão"]]){const a=node("button",label);a.type="button";a.disabled=dis;a.setAttribute("aria-label",aria);a.onclick=fn;actions.append(a)}
   li.append(handle,node("span",String(i+1).padStart(2,"0"),"exam-order"),b,actions);
   li.ondragstart=ev=>{dragging=i;li.classList.add("dragging");ev.dataTransfer.setData("text/plain",String(i));ev.dataTransfer.effectAllowed="move"};
@@ -268,7 +268,11 @@ function renderCart(){
 }
 function renderMetrics(items=cartEntries()){
  const p=Number($("profile-slider").value),qs=items.map(e=>e.question),m=examMetrics(qs,p),d=examDifficulty(qs,pedagogy.scale);
- set("exam-b",d.mean==null?"—":fmt(d.mean,1)+"/10");set("exam-b-coverage",d.count+" de "+d.total+" itens"+(d.reference?" · "+d.reference+" de referência":""));
+ set("exam-b",d.mean==null?"—":fmt(d.mean,1)+"/10");
+ const eligible=qs.map(q=>({q,d:difficulty(q,pedagogy.scale)})).filter(x=>x.d),areas=new Set(eligible.map(x=>x.q.area));
+ const triMean=areas.size===1&&eligible.length?eligible.reduce((sum,x)=>sum+x.d.b,0)/eligible.length:null;
+ set("exam-tri-b",fmt(triMean,1));set("exam-tri-area",areas.size===1?AREAS[[...areas][0]]+" · pontos ENEM":areas.size>1?"Áreas diferentes":"");
+ set("exam-b-coverage",d.count+" de "+d.total+" itens"+(d.reference?" · "+d.reference+" de referência":""));
  set("exam-scale-note",d.count?"Média das dificuldades normalizadas. Níveis pelo quintil de cada área; não é nota TRI.":"Selecione questões com parâmetro b válido.");
  set("exam-accuracy",m.accuracy==null?"—":fmt(m.accuracy,1)+"%");set("exam-a",fmt(m.aMean,2));set("profile-value",p);set("profile-estimate",m.probability==null?"Sem parâmetros válidos.":pct(m.probability)+" de acerto teórico médio · "+m.probabilityCount+" itens");
  const max=Math.max(1,...d.groups);$("diff-hist").replaceChildren(...d.groups.map((n,i)=>{const el=node("div",null,"hist-col"),bar=node("div");bar.style.setProperty("--clr",LEVELS[i].color);bar.style.height=String(Math.max(2,n/max*36))+"px";el.append(node("b",n),bar,node("span",LEVELS[i].short));return el}));

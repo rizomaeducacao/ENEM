@@ -81,6 +81,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     expect(page.locator('#skill-code')).to_have_text('H12')
     assert len(page.locator('#skill-text').inner_text())>30
     expect(page.locator('#detail-b')).to_have_text('3,4/10')
+    expect(page.locator('#detail-raw-b')).to_be_visible()
+    assert 737 <= float(page.locator('#detail-raw-b').inner_text().replace(',','.')) <= 739
+    assert abs(page.locator('#detail-b').bounding_box()['y']-page.locator('#detail-raw-b').bounding_box()['y'])<=2
     expect(page.locator('#detail-difficulty-label')).to_have_text('Muito difícil')
     page.locator('details.advanced summary').click()
     page.locator('#skill').select_option('CH:12')
@@ -103,6 +106,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     query('141136')
     page.locator('#detail-add').click()
     expect(page.locator('#ready-count')).to_have_text('2/2 com conteúdo')
+    assert 730 < float(page.locator('#exam-tri-b').inner_text().replace(',','.')) < 780
     page.get_by_role('button', name='Subir questão').last.click()
     expect(page.locator('#exam-list li').first).to_contain_text('Q54')
     page.locator('#open-format').click()
@@ -160,6 +164,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     expect(mobile.locator('#content-status')).to_have_text('Texto editável', timeout=60000)
     expect(mobile.locator('#skill-code')).to_have_text('H12')
     expect(mobile.locator('#detail-b')).to_have_text('3,4/10')
+    expect(mobile.locator('#detail-raw-b')).to_be_visible()
+    assert abs(mobile.locator('#detail-b').bounding_box()['y']-mobile.locator('#detail-raw-b').bounding_box()['y'])<=2
     assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth')
     mobile.locator('#detail-add').click()
     mobile.locator('[data-mobile=exam]').click()
