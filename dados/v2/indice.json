@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0.0",
+  "anos": [
+    {
+      "ano": 2023,
+      "status": "validado_inep",
+      "n_itens": 381,
+      "n_itens_com_tri": 379,
+      "n_itens_com_estatisticas": 378,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2023/manifest.json",
+      "indice": "2023/indice.json"
+    }
+  ],
+  "fonte": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+}
