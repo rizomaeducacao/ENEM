@@ -6,6 +6,7 @@ on:
       - ".github/workflows/microdados-v2.yml"
       - "src/enem_v2/catalog.py"
       - "src/enem_v2/source.py"
+      - "src/enem_v2/certs/**"
       - "src/enem_v2/aggregate.py"
       - "src/enem_v2/publish.py"
       - "tests/test_enem_v2.py"
@@ -21,6 +22,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: enem-v2-extracao
+  cancel-in-progress: false
 
 env:
   PYTHONPATH: src
@@ -83,3 +88,108 @@ jobs:
           retention-days: 14
       - name: Exigir origem oficial e cobertura suficiente
         run: python -m enem_v2 validar --ano "$ANO" --saida output/v2 --exigir-inep
+
+  guardar-piloto:
+    name: Preservar piloto validado na branch de dados
+    needs: [testar, processar]
+    if: always() && needs.testar.result == 'success' && (needs.processar.result == 'success' || needs.processar.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pipeline
+      - uses: actions/checkout@v4
+        with:
+          ref: data/microdados-v2
+          path: publicacao
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r pipeline/requirements-data.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: enem-v2-*
+          path: artefatos
+      - name: Validar e consolidar somente edições integrais
+        run: PYTHONPATH=pipeline/src python pipeline/scripts/merge_validated_data.py --artefatos artefatos --destino publicacao/dados/v2
+      - name: Salvar em branch separada, sem tocar main
+        working-directory: publicacao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/v2
+          if ! git diff --cached --quiet; then
+            git commit -m "Dados v2: preservar edições do processamento ${{ github.run_id }}"
+            git push origin HEAD:refs/heads/data/microdados-v2
+          fi
+
+  historico:
+    name: "ENEM ${{ matrix.ano }} (histórico)"
+    needs: [processar, guardar-piloto]
+    # O histórico só começa quando os dois pilotos completos passaram.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ano: [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2024]
+    env:
+      ANO: "${{ matrix.ano }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-data.txt
+      - name: Baixar e contar em lotes
+        run: python -m enem_v2 extrair --ano "$ANO" --saida output/v2 --temporario "$RUNNER_TEMP"
+      - name: Preservar somente saídas agregadas e relatório de auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "enem-v2-${{ matrix.ano }}"
+          path: output/v2/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Exigir origem oficial e cobertura suficiente
+        run: python -m enem_v2 validar --ano "$ANO" --saida output/v2 --exigir-inep
+
+  guardar-historico:
+    name: Preservar as edições validadas restantes
+    needs: [historico]
+    if: always() && github.event_name == 'push' && (needs.historico.result == 'success' || needs.historico.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pipeline
+      - uses: actions/checkout@v4
+        with:
+          ref: data/microdados-v2
+          path: publicacao
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r pipeline/requirements-data.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: enem-v2-*
+          path: artefatos
+      - name: Validar e consolidar somente edições integrais
+        run: PYTHONPATH=pipeline/src python pipeline/scripts/merge_validated_data.py --artefatos artefatos --destino publicacao/dados/v2
+      - name: Salvar em branch separada, sem tocar main
+        working-directory: publicacao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/v2
+          if ! git diff --cached --quiet; then
+            git commit -m "Dados v2: preservar histórico do processamento ${{ github.run_id }}"
+            git push origin HEAD:refs/heads/data/microdados-v2
+          fi

@@ -10,6 +10,10 @@ import csv
 import hashlib
 import io
 import logging
+import shutil
+import ssl
+import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +21,7 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import BinaryIO, Callable
+from urllib.parse import urlparse
 
 from . import AREAS, INEP_PAGE
 
@@ -45,12 +50,36 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+# O host do INEP tem enviado a cadeia TLS incompleta (omissão de CA
+# intermediária). O certificado público RNP abaixo foi conferido pela
+# impressão digital e por uma cadeia até a raiz GlobalSign já confiável.
+# Não se usa verify=False, --insecure ou certificado folha como raiz.
+RNP_FINGERPRINT = "e10747d4da7bab09cba9952f019d3534cb9fba070bf13d8791b1699cd2ff59dd"
+
+
+def inep_tls_context() -> ssl.SSLContext:
+    context = ssl.create_default_context()
+    cert = Path(__file__).parent / "certs" / "rnp_icpedu_gr46_ov_tls_ca_2025.pem"
+    if cert.is_file():
+        fingerprint = hashlib.sha256(ssl.PEM_cert_to_DER_cert(cert.read_text(encoding="ascii"))).hexdigest()
+        if fingerprint != RNP_FINGERPRINT:
+            raise ValueError("Certificado intermediário RNP não corresponde à impressão digital publicada")
+        # Sem a flag PARTIAL_CHAIN, o intermediário não substitui a raiz
+        # pública. A cadeia completa e o hostname continuam obrigatórios.
+        if hasattr(ssl, "VERIFY_X509_PARTIAL_CHAIN"):
+            context.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
+        context.load_verify_locations(cafile=str(cert))
+    assert context.check_hostname and context.verify_mode == ssl.CERT_REQUIRED
+    return context
+
+
 def download_official(year: int, directory: Path) -> tuple[Path, dict]:
     """Baixa somente de domínios oficiais conhecidos, com retries e arquivo parcial."""
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"microdados_enem_{year}.zip"
     part = target.with_suffix(".zip.part")
     errors = []
+    tls = inep_tls_context()
     for url in official_urls(year):
         for attempt in range(3):
             try:
@@ -58,10 +87,12 @@ def download_official(year: int, directory: Path) -> tuple[Path, dict]:
                     url, headers={"User-Agent": "ENEM-open-data/2.0 (educational research)"}
                 )
                 log.info("Baixando %s (tentativa %d)", url, attempt + 1)
-                with urllib.request.urlopen(req, timeout=180) as response:
+                with urllib.request.urlopen(req, timeout=180, context=tls) as response:
                     final_url = response.geturl()
-                    if not final_url.startswith("https://"):
-                        raise ValueError(f"Redirecionamento não HTTPS: {final_url}")
+                    parsed = urlparse(final_url)
+                    host = parsed.hostname or ""
+                    if parsed.scheme != "https" or not (host == "inep.gov.br" or host.endswith(".inep.gov.br") or host == "www.gov.br"):
+                        raise ValueError(f"Redirecionamento não oficial/HTTPS: {final_url}")
                     n = 0
                     expected = response.headers.get("Content-Length")
                     digest = hashlib.sha256()
@@ -196,19 +227,55 @@ def _choose(candidates: list[CSVInput], required: set[str], label: str, year: in
                      f"{[x.name for x in valid]}")
 
 
+def _extract_member(archive: Path, info: zipfile.ZipInfo, target: Path):
+    """Deflate64 (método 9, usado em 2025) não é suportado por zipfile.
+
+    Usa o descompactador do SO exclusivamente para os CSVs necessários,
+    com saída em arquivo temporário. Não extrai caminhos do ZIP.
+    """
+    seven = shutil.which("7z") or shutil.which("7zz")
+    unzip = shutil.which("unzip")
+    if seven:
+        cmd = [seven, "x", "-so", str(archive.resolve()), info.filename]
+    elif unzip:
+        cmd = [unzip, "-p", str(archive.resolve()), info.filename]
+    else:
+        raise RuntimeError("ZIP com compressão não suportada por Python. Instale 7zip ou unzip.")
+    log.info("Extraindo somente %s (compressão %s, %.0f MiB)", info.filename,
+             info.compress_type, info.file_size / (1024 * 1024))
+    with target.open("wb") as output:
+        run = subprocess.run(cmd, stdout=output, stderr=subprocess.PIPE, check=False)
+    if run.returncode != 0 or target.stat().st_size != info.file_size:
+        raise IOError(f"Falha ao descompactar {info.filename}: código {run.returncode}; "
+                      f"tamanho {target.stat().st_size}/{info.file_size}; "
+                      f"{run.stderr.decode(errors='replace')[-1000:]}")
+
+
 @contextlib.contextmanager
 def archive_inputs(archive: Path, year: int):
-    """Lê os dois membros certos do ZIP; não usa extractall."""
-    with zipfile.ZipFile(archive) as z:
-        candidates = [
-            CSVInput(info.filename, lambda info=info: z.open(info),
-                     info.file_size, f"{info.CRC:08x}")
-            for info in z.infolist()
-            if not info.is_dir() and info.filename.lower().endswith(".csv")
-            and (PurePosixPath(info.filename).name.upper().startswith(
-                ("ITENS", "MICRODADOS", "RESULTADOS", "ENEM", "DADOS", "PARTICIPANTES"))
-                 or "/dados/" in ("/" + info.filename.lower()))
-        ]
+    """Seleciona apenas os dois CSVs corretos. Em Deflate comum, lê streaming."""
+    supported = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED, zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA}
+    with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory(prefix="enem-csv-") as tmp:
+        candidates = []
+        for index, info in enumerate(z.infolist()):
+            if info.is_dir() or not info.filename.lower().endswith(".csv"):
+                continue
+            name = PurePosixPath(info.filename).name.upper()
+            if name.startswith("PARTICIPANTES"):
+                continue
+            if not (name.startswith(("ITENS", "MICRODADOS", "RESULTADOS", "ENEM", "DADOS")) or
+                    "/dados/" in ("/" + info.filename.lower())):
+                continue
+            if info.compress_type in supported:
+                opener = lambda info=info: z.open(info)
+            else:
+                # Apenas nomes candidatos de itens/resultados, nunca todos os arquivos.
+                if not name.startswith(("ITENS", "MICRODADOS", "RESULTADOS", "ENEM")):
+                    continue
+                local = Path(tmp) / f"member_{index}.csv"
+                _extract_member(archive, info, local)
+                opener = lambda local=local: local.open("rb")
+            candidates.append(CSVInput(info.filename, opener, info.file_size, f"{info.CRC:08x}"))
         items = _choose(candidates, ITEM_COLUMNS, "itens", year)
         results = _choose(candidates, RESULT_COLUMNS, "resultados", year)
         yield items, results

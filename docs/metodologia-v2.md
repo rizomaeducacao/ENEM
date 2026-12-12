@@ -27,8 +27,7 @@ itens diferentes. A v2 não usa essas estatísticas.
 
 Fonte primária: <https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem>.
 
-O pacote é baixado e conferido como ZIP, com SHA-256, URL e tamanho
-registrados. A tabela de resultados é selecionada pelo cabeçalho, e
+O pacote é baixado com verificação TLS ativa e conferido como ZIP, com SHA-256, URL e tamanho registrados. A intermediária RNP da cadeia incompleta do servidor é conferida por impressão digital e adicionada somente ao contexto TLS do INEP. Em edições com compressão Deflate64 (como 2025), apenas os CSVs selecionados são descompactados temporariamente com 7zip/unzip. A tabela de resultados é selecionada pelo cabeçalho, e
 ITENS_PROVA é importado automaticamente, sem passos manuais. O formato
 de 2024 e seguintes usa RESULTADOS, não PARTICIPANTES. Não há junção
 por ordenação de linhas nem tentativa de reidentificação.
@@ -115,8 +114,7 @@ inscritos da edição também.
 Os testes verificam permutação de cadernos, idiomas, posições não
 contíguas, anulações, variantes, grupos pequenos, 729/750, denominadores,
 contagens e seleção do CSV a partir de ZIP. Os relatórios e dados
-agregados do piloto são enviados a artefatos, sem promover automaticamente
-para o site público.
+agregados são enviados a artefatos. Edições integrais que passam na validação são consolidadas na branch separada data/microdados-v2; nenhuma edição com estado requer_revisao é promovida e o site principal não é alterado.
 
 ## Cadernos de prova e conteúdo
 

@@ -19,7 +19,7 @@ python -m enem_v2 validar --ano 2023 --saida output/v2 --exigir-inep
 python -m enem_v2 extrair --ano 2025 --zip /caminho/microdados_enem_2025.zip
 ```
 
-O workflow **ENEM v2 - Extrair microdados oficiais** usa máquinas do GitHub Actions. Na branch de desenvolvimento roda inicialmente 2023 e 2025 (esquemas antes/depois da separação dos resultados). A opção `historico` permite todas as 17 edições quando o workflow estiver disponível em Actions. Cada job usa apenas um pacote, lê CSV em lotes e conserva somente resultados agregados; nenhum microdado individual vai para o repositório. Os artefatos são mantidos por 14 dias para revisão; não há publicação automática no site principal.
+O workflow **ENEM v2 - Extrair microdados oficiais** usa máquinas do GitHub Actions. Na branch de desenvolvimento roda inicialmente 2023 e 2025 (esquemas antes/depois da separação dos resultados). Se ambos os pilotos forem aprovados, as demais edições começam automaticamente (até três em paralelo). A opção `historico` no disparo manual também permite todas as 17 edições. Cada job usa apenas um pacote, lê CSV em lotes e conserva somente resultados agregados; nenhum microdado individual vai para o repositório. Os artefatos são mantidos por 14 dias; as edições que passam pela validação são preservadas na branch `data/microdados-v2`, sem alterar `main` nem o site principal. As que exigem revisão ficam fora da base publicada.
 
 ### Exportações v2
 
