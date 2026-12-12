@@ -41,6 +41,7 @@ jobs:
         with:
           path: dist/
   publicar:
+    if: github.event.repository.has_pages == true
     needs: navegador
     runs-on: ubuntu-latest
     permissions:
@@ -52,7 +53,5 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/deploy-pages@v4
         id: deployment

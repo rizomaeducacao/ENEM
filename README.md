@@ -131,6 +131,8 @@ Inventário oficial de [485 PDFs de provas e 341 gabaritos](dados/v2-cadernos/in
 
 ### Portal do professor (v2)
 
+**Acesso público:** https://banco-enem-professor.dimpledsequoia16.chatgpt.site
+
 A interface em `site/v2/` usa os JSON agregados do INEP e os vínculos
 de conteúdo conferidos por vetor de gabaritos. O professor pode comparar
 as curvas observadas por alternativa e a CCI teórica, selecionar e ordenar
@@ -155,4 +157,4 @@ gabarito; o modelo de respostas possui somente cabeçalho. O dashboard de
 turma ainda não foi implementado e não recebe dados de alunos.
 
 A rotina `ENEM v2 - Portal do professor` testa o site e gera um artefato
-estático para hospedagem. A etapa de publicação usa GitHub Pages.
+estático para hospedagem. A etapa opcional de publicação usa GitHub Pages quando habilitado nas configurações do repositório. O portal público acima usa o mesmo build testado (commit f1f11bd07558c4e69f4989f13ce583231b46bf95).
