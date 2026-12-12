@@ -1,0 +1,104 @@
+{
+  "anos": [
+    {
+      "ano": 2009,
+      "n_itens": 135,
+      "n_registros_origem": 179
+    },
+    {
+      "ano": 2010,
+      "n_itens": 90,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2011,
+      "n_itens": 90,
+      "n_registros_origem": 184
+    },
+    {
+      "ano": 2012,
+      "n_itens": 135,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2013,
+      "n_itens": 185,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2014,
+      "n_itens": 185,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2015,
+      "n_itens": 135,
+      "n_registros_origem": 184
+    },
+    {
+      "ano": 2016,
+      "n_itens": 180,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2017,
+      "n_itens": 185,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2018,
+      "n_itens": 90,
+      "n_registros_origem": 184
+    },
+    {
+      "ano": 2019,
+      "n_itens": 135,
+      "n_registros_origem": 181
+    },
+    {
+      "ano": 2020,
+      "n_itens": 135,
+      "n_registros_origem": 182
+    },
+    {
+      "ano": 2021,
+      "n_itens": 45,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2022,
+      "n_itens": 140,
+      "n_registros_origem": 185
+    },
+    {
+      "ano": 2023,
+      "n_itens": 90,
+      "n_registros_origem": 183
+    },
+    {
+      "ano": 2024,
+      "n_itens": 45,
+      "n_registros_origem": 179
+    },
+    {
+      "ano": 2025,
+      "n_itens": 0,
+      "n_registros_origem": 0
+    }
+  ],
+  "n_itens": 2000,
+  "fontes": [
+    {
+      "nome": "enem.dev",
+      "url": "https://github.com/yunger7/enem-api",
+      "licenca": "GPL-2.0",
+      "revisao": "938c56fbd3b391e03d93316c920a90c3e54842e5"
+    },
+    {
+      "nome": "Maritaca AI",
+      "url": "https://huggingface.co/datasets/maritaca-ai/enem",
+      "licenca": "Apache-2.0"
+    }
+  ],
+  "nota": "Referências a fontes abertas, enunciados consultados diretamente no navegador, sem armazenar microdados individuais."
+}
