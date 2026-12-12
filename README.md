@@ -124,3 +124,7 @@ separação texto-base/comando exigem revisão editorial e de direitos de uso.
 ```bash
 PYTHONPATH=src python -m enem_v2.booklet --anos 2023 2025 --saida output/cadernos --piloto --rascunhos output/rascunhos
 ```
+
+### Auditoria de cadernos concluída
+
+Inventário oficial de [485 PDFs de provas e 341 gabaritos](dados/v2-cadernos/indice.json), de 2009 a 2026. Foram detectadas 370 ocorrências nos dois pilotos azuis de cada edição; 350 referências de item foram conferidas pela posição oficial e gabarito. O portal oferece link direto à página do PDF quando o vínculo existe. O conteúdo literal continua em revisão.

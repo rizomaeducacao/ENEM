@@ -1,6 +1,8 @@
 const OFFICIAL="https://raw.githubusercontent.com/rizomaeducacao/ENEM/refs/heads/data/microdados-v2/dados/v2";
 const REFERENCE="https://raw.githubusercontent.com/rizomaeducacao/ENEM/refs/heads/codex/microdados-v2/dados/v2-referencia";
 const ROOT=window.ENEM_V2_CONFIG?.data||OFFICIAL, REF=window.ENEM_V2_CONFIG?.reference||REFERENCE;
+const BOOKLETS=window.ENEM_V2_CONFIG?.booklets||"https://raw.githubusercontent.com/rizomaeducacao/ENEM/refs/heads/codex/microdados-v2/dados/v2-cadernos";
+const pdfCache=new Map();
 const PROOFS="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos";
 const LETTERS=["A","B","C","D","E"], COLORS=["#d84a31","#176a99","#5f942b","#8751bc","#bc7900"];
 const $=id=>document.getElementById(id), fmt=n=>n==null?"—":Number(n).toLocaleString("pt-BR"), num=(n,d=3)=>n==null?"—":Number(n).toLocaleString("pt-BR",{maximumFractionDigits:d}), pct=n=>Number.isFinite(n)?num(n*100,1)+"%":"—";
@@ -21,7 +23,7 @@ async function init(){
  await loadYear();
 }
 async function loadYear(){
- const token=++requestId, y=Number($("ano").value);current=null;$("detail").hidden=true;set("status","Carregando edição "+y+"…");$("item").replaceChildren();
+ const token=++requestId, y=Number($("ano").value);current=null;list=[];$("detail").hidden=true;set("status","Carregando edição "+y+"…");$("item").replaceChildren();
  try{
  const official=years.some(x=>x.ano===y);
  const index=await get(official?ROOT:REF,official?y+"/indice.json":y+".json");
@@ -46,7 +48,7 @@ function render(q){
  $("detail").hidden=false;set("question-label",q.ano+" / "+q.area+(currentOfficial?" / INEP VALIDADO":" / REFERÊNCIA PROVISÓRIA"));set("qid","Item "+(q.co_item??q.id));
  set("qmeta",[q.habilidade!=null?"Habilidade "+q.habilidade:"Habilidade não definida",q.gabarito?"Gabarito "+q.gabarito:"Sem gabarito ativo",q.anulado_ou_abandonado?"Anulado / abandonado":null].filter(Boolean).join(" · "));
  const t=q.tri;set("a",num(t.a_discriminacao));set("b",num(t.b_dificuldade));set("bnote",t.b_em_pontos_enem==null?"":num(t.b_em_pontos_enem,1)+" pontos na escala ENEM");set("c",pct(t.c_chute));set("n",fmt(q.total_respondentes));set("accuracy",q.percentual_acerto!=null?num(q.percentual_acerto,1)+"% de acertos":"");
- $("source-link").href=q.conteudo?.pagina_oficial||PROOFS+"/"+q.ano;
+ $("source-link").href=q.conteudo?.pagina_oficial||PROOFS+"/"+q.ano;$("source-link").textContent="Provas oficiais ↗";
  $("curves-download").hidden=!currentOfficial;$("curves-download").href=ROOT+"/"+q.ano+"/curvas.csv.gz";
  const content=$("question-content");content.replaceChildren();const c=q.conteudo||{};
  if(c.status==="validado"||c.status==="publicado"){
@@ -54,7 +56,20 @@ function render(q){
   const ul=node("ul");for(const l of LETTERS)ul.append(node("li",l+" · "+(c.alternativas?.[l]||"—")));content.append(ul);
  }else{content.append(node("div","O enunciado completo ainda está em etapa de vinculação ao caderno oficial. Acesse as provas pelo link acima; nenhum texto foi inferido.","pending"))}
  $("positions").replaceChildren(...(q.posicoes||[]).map(p=>{const r=node("tr");for(const v of [p.co_prova+(p.cor?" · "+p.cor:""),p.posicao_inep,p.lingua===0?"Inglês":p.lingua===1?"Espanhol":"—"])r.append(node("td",v));return r}));
- renderChart();
+ renderChart(); loadPDFReference(q);
+}
+async function loadPDFReference(q){
+ try{
+  if(!pdfCache.has(q.ano))pdfCache.set(q.ano,get(BOOKLETS,q.ano+".json").catch(()=>null));
+  const doc=await pdfCache.get(q.ano);if(current!==q||!doc)return;
+  const refs=doc.referencias_itens?.[q.area+"/"+q.id]||[];
+  const chosen=refs.find(x=>x.status==="posicao_conferida_itens_inep");
+  if(!chosen)return;
+  const url=chosen.pdf+"#page="+chosen.pagina;
+  $("source-link").href=url;$("source-link").textContent="Abrir questão no PDF ↗";
+  const box=node("p"),a=node("a","Questão "+chosen.numero_caderno+" · caderno "+chosen.caderno_impresso+" · página "+chosen.pagina+" ↗");
+  a.href=url;a.target="_blank";a.rel="noopener";box.append(a);$("question-content").prepend(box);
+ }catch(e){/* no source reference yet; keep official year page */}
 }
 function getBand(q,row,width,den){
  const counts=Object.fromEntries(q.proficiencia.colunas.slice(1).map((k,i)=>[k,row[i+1]]));

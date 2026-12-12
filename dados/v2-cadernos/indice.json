@@ -1,0 +1,169 @@
+{
+  "anos": [
+    {
+      "ano": 2009,
+      "n_provas": 8,
+      "n_gabaritos": 2,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2009.json",
+      "erro": null
+    },
+    {
+      "ano": 2010,
+      "n_provas": 15,
+      "n_gabaritos": 8,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2010.json",
+      "erro": null
+    },
+    {
+      "ano": 2011,
+      "n_provas": 12,
+      "n_gabaritos": 8,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2011.json",
+      "erro": null
+    },
+    {
+      "ano": 2012,
+      "n_provas": 12,
+      "n_gabaritos": 10,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2012.json",
+      "erro": null
+    },
+    {
+      "ano": 2013,
+      "n_provas": 12,
+      "n_gabaritos": 10,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2013.json",
+      "erro": null
+    },
+    {
+      "ano": 2014,
+      "n_provas": 12,
+      "n_gabaritos": 12,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2014.json",
+      "erro": null
+    },
+    {
+      "ano": 2015,
+      "n_provas": 18,
+      "n_gabaritos": 15,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2015.json",
+      "erro": null
+    },
+    {
+      "ano": 2016,
+      "n_provas": 26,
+      "n_gabaritos": 22,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2016.json",
+      "erro": null
+    },
+    {
+      "ano": 2017,
+      "n_provas": 32,
+      "n_gabaritos": 20,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2017.json",
+      "erro": null
+    },
+    {
+      "ano": 2018,
+      "n_provas": 24,
+      "n_gabaritos": 19,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2018.json",
+      "erro": null
+    },
+    {
+      "ano": 2019,
+      "n_provas": 29,
+      "n_gabaritos": 26,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2019.json",
+      "erro": null
+    },
+    {
+      "ano": 2020,
+      "n_provas": 42,
+      "n_gabaritos": 34,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2020.json",
+      "erro": null
+    },
+    {
+      "ano": 2021,
+      "n_provas": 46,
+      "n_gabaritos": 34,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2021.json",
+      "erro": null
+    },
+    {
+      "ano": 2022,
+      "n_provas": 45,
+      "n_gabaritos": 33,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2022.json",
+      "erro": null
+    },
+    {
+      "ano": 2023,
+      "n_provas": 34,
+      "n_gabaritos": 22,
+      "n_itens_vinculados": 175,
+      "n_itens_posicao_conferida": 175,
+      "arquivo": "2023.json",
+      "erro": null
+    },
+    {
+      "ano": 2024,
+      "n_provas": 36,
+      "n_gabaritos": 22,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2024.json",
+      "erro": null
+    },
+    {
+      "ano": 2025,
+      "n_provas": 58,
+      "n_gabaritos": 32,
+      "n_itens_vinculados": 175,
+      "n_itens_posicao_conferida": 175,
+      "arquivo": "2025.json",
+      "erro": null
+    },
+    {
+      "ano": 2026,
+      "n_provas": 24,
+      "n_gabaritos": 12,
+      "n_itens_vinculados": 0,
+      "n_itens_posicao_conferida": 0,
+      "arquivo": "2026.json",
+      "erro": null
+    }
+  ],
+  "n_provas": 485,
+  "n_gabaritos": 341,
+  "n_itens_vinculados": 350
+}

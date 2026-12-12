@@ -2,6 +2,7 @@
 const VALID = "validado_inep";
 const DEFAULT_DATA = "https://raw.githubusercontent.com/rizomaeducacao/ENEM/refs/heads/data/microdados-v2/dados/v2";
 const DEFAULT_REF = "https://raw.githubusercontent.com/rizomaeducacao/ENEM/refs/heads/codex/microdados-v2/dados/v2-referencia";
+const DEFAULT_BOOKLETS="https://raw.githubusercontent.com/rizomaeducacao/ENEM/refs/heads/codex/microdados-v2/dados/v2-cadernos";
 const AREAS = ["CH","LC","CN","MT"], LETTERS = ["A","B","C","D","E"], WIDTHS = [1,5,10,25,50];
 const CORS = {"access-control-allow-origin":"*","access-control-allow-methods":"GET, OPTIONS","access-control-allow-headers":"Content-Type","content-type":"application/json; charset=utf-8"};
 const json = (body,status=200) => new Response(JSON.stringify(body), {status,headers:{...CORS,"cache-control":status===200?"public,max-age=300":"no-store"}});
@@ -53,7 +54,7 @@ function cci(q,note){
 export default {async fetch(request,env={}){
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
   if(request.method!=="GET")return json({erro:"Método não permitido"},405);
-  const u=new URL(request.url),p=u.searchParams,root=base(env.DATA_BASE||DEFAULT_DATA),ref=base(env.REFERENCE_BASE||DEFAULT_REF);
+  const u=new URL(request.url),p=u.searchParams,root=base(env.DATA_BASE||DEFAULT_DATA),ref=base(env.REFERENCE_BASE||DEFAULT_REF),booklets=base(env.BOOKLETS_BASE||DEFAULT_BOOKLETS);
   try{
     switch(u.pathname.replace(/\/$/,"")){
       case "":case "/v2":case "/v2/indice":{
@@ -84,6 +85,12 @@ export default {async fetch(request,env={}){
           return json({...result,nota:n,status:row?"calculada":"faixa_nao_publicada",dados:row?binDetails(q,width,row):null,probabilidade_teorica_3pl:cci(q,n)})
         }
         return json({...result,serie:rows.map(r=>binDetails(q,width,r))});
+      }
+      case "/v2/cadernos":return json(await load(booklets,p.has("ano")?integer(p.get("ano"),2009,2026,"ano")+".json":"indice.json"));
+      case "/v2/conteudo":{
+        const y=year(p),a=area(p),ident=id(p),v=await load(booklets,y+".json");
+        const refs=v.referencias_itens?.[a+"/"+ident]||[];
+        return json({ano:y,area:a,id:ident,status:refs.length?"referencias_de_pdf; texto_aguarda_revisao":"pendente",referencias:refs});
       }
       case "/v2/referencia":return json(await load(ref,p.has("ano")?year(p)+".json":"indice.json"));
       default:throw new APIError(404,"Rota não encontrada");
