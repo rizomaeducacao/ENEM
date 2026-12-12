@@ -16,7 +16,7 @@ def main():
                     stem,alt,lang,correct=v
                     # Put the verified question and correct idea first; include alternatives
                     # for retrieval, not answer generation. The text is never committed.
-                    clean=" ".join((stem+" "+correct+" "+alt).split())
+                    clean=" ".join((" ".join(str(x or "") for x in (stem,correct,alt))).split())
                     if clean.strip():
                         f.write(json.dumps({"ano":y,"id":k,"text":clean},ensure_ascii=False)+"\n");n+=1;break
     if n<1900:raise RuntimeError(f"Somente {n} fontes disponíveis")

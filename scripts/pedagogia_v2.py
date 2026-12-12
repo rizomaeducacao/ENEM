@@ -1,7 +1,7 @@
 """Extract the public ENEM matrix verbatim and compute an area-specific min/max b scale."""
 import argparse, json, re, subprocess, tempfile, urllib.request
 from pathlib import Path
-import math
+import math, time
 from enem_v2.source import inep_tls_context
 URL="https://download.inep.gov.br/enem/outros_documentos/enem_matriz_referencia.pdf"
 AREAS=["LC","MT","CN","CH"]
@@ -50,7 +50,16 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         pdf=a.pdf or Path(t)/"matriz.pdf"
         if not a.pdf:
-            with urllib.request.urlopen(URL,context=inep_tls_context(),timeout=90) as req:pdf.write_bytes(req.read())
+            for attempt in range(5):
+                try:
+                    req=urllib.request.Request(URL,headers={"User-Agent":"Banco ENEM - educacao; pesquisa"})
+                    with urllib.request.urlopen(req,context=inep_tls_context(),timeout=90) as resp:pdf.write_bytes(resp.read())
+                    if pdf.read_bytes()[:4]!=b"%PDF":raise ValueError("Resposta não é PDF")
+                    break
+                except Exception as e:
+                    print("Tentativa",attempt+1,str(e)[:150],flush=True)
+                    if attempt==4:raise
+                    time.sleep(3+attempt*3)
         text=subprocess.check_output(["pdftotext","-layout",str(pdf),"-"],text=True)
         mat=parse_matrix(text)
         (a.saida/"habilidades.json").write_text(json.dumps({"fonte":URL,"matriz":mat},ensure_ascii=False,indent=2)+"\n")

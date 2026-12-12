@@ -2,7 +2,7 @@ name: ENEM v2 - Modelo semântico leve
 on:
   push:
     branches: [codex/microdados-v2]
-    paths: [".github/workflows/busca-leve-v2.yml","scripts/treinar_busca_semantica_v2.py"]
+    paths: [".github/workflows/busca-leve-v2.yml","scripts/treinar_busca_semantica_v2.py","scripts/preparar_semantica_v2.py"]
   workflow_dispatch:
 permissions:
   contents: read
