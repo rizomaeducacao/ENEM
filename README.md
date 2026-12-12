@@ -93,3 +93,34 @@ Deploy: Cloudflare Dashboard → Workers → colar o código de `api/worker.js`.
 Microdados oficiais e públicos do INEP: [dados abertos do ENEM](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem)
 (dados anonimizados, validados pela ANPD). A partir de 2024 o INEP separa
 participantes e resultados sem chave de ligação (LGPD).
+
+## V2 — Portal, API e catálogo de referência
+
+- O portal responsivo está em `site/v2/`. Serve arquivos JSON estáticos da branch
+  de dados e diferencia edições validadas do catálogo preliminar. Não depende de
+  backend para mostrar curvas, TRI, contagens ou consultar nota/faixa.
+- A API nova está em `api/v2-worker.js` (Cloudflare Worker opcional); endpoints
+  e exemplos em [API v2](docs/api-v2.md).
+- Para download das 17 tabelas preliminares de metadados:
+  [CSV consolidado](dados/v2-referencia/catalogo.csv) e [manifesto de fontes](dados/v2-referencia/indice.json).
+  São 7.308 itens/variantes, dos quais 7.209 têm A/B/C; esses números se referem
+  às cópias públicas de referência, não garantem integralidade dos resultados.
+- A execução de 2023 foi integralmente validada (3.933.955 registros; cobertura
+  de mapeamento 100% nas quatro áreas; 378 itens com estatísticas).
+  Em 2025 (4.810.772 registros), a cobertura aproximada de 98,07% requer
+  investigação de códigos de caderno ausentes do catálogo. Essa edição não é
+  promovida como integral; o workflow de histórico independente processa as
+  demais edições sem depender dessa revisão.
+
+## Conteúdo dos cadernos
+
+`src/enem_v2/booklet.py` inventaria os PDFs oficiais e extrai rascunhos
+textuais, alternativas, imagens/recortes e posições. O vínculo só é proposto
+quando o vetor inteiro de gabarito corresponde a um único conjunto ordenado
+de itens. A auditoria na nuvem exporta referências e indicadores, sem
+redistribuir automaticamente obras de terceiros. O recorte, texto literal e
+separação texto-base/comando exigem revisão editorial e de direitos de uso.
+
+```bash
+PYTHONPATH=src python -m enem_v2.booklet --anos 2023 2025 --saida output/cadernos --piloto --rascunhos output/rascunhos
+```

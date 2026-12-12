@@ -1,0 +1,45 @@
+name: ENEM v2 - Auditoria de cadernos e 2025
+on:
+  push:
+    branches: [codex/microdados-v2]
+    paths: [".github/workflows/cadernos-v2.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: "1"
+jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-data.txt
+      - run: python -m enem_v2.booklet --anos 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2024 2026 --saida output/cadernos
+      - run: python -m enem_v2.booklet --anos 2023 2025 --saida output/cadernos --piloto
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inventario-cadernos-v2
+          path: output/cadernos
+          retention-days: 30
+  diagnostico-2025:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-data.txt openpyxl
+      - run: python scripts/diagnosticar_2025.py --saida output/diagnostico-2025.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-2025
+          path: output/diagnostico-2025.json
+          retention-days: 30

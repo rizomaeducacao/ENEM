@@ -1,0 +1,86 @@
+name: ENEM v2 - Histórico independente
+on:
+  push:
+    branches: [codex/microdados-v2]
+    paths: [".github/workflows/historico-v2.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: "1"
+concurrency:
+  group: enem-v2-historico-independente
+  cancel-in-progress: false
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-data.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/test_api_v2.mjs
+  extrair:
+    name: "ENEM ${{ matrix.ano }}"
+    needs: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ano: [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2024]
+    env:
+      ANO: "${{ matrix.ano }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-data.txt
+      - run: python -m enem_v2 extrair --ano "$ANO" --saida output/v2 --temporario "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "enem-v2-${{ matrix.ano }}"
+          path: output/v2/
+          if-no-files-found: warn
+          retention-days: 14
+      - run: python -m enem_v2 validar --ano "$ANO" --saida output/v2 --exigir-inep
+  preservar:
+    name: Salvar somente edições aprovadas
+    needs: extrair
+    if: always() && (needs.extrair.result == 'success' || needs.extrair.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pipeline
+      - uses: actions/checkout@v4
+        with:
+          path: publicacao
+          ref: data/microdados-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r pipeline/requirements-data.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: enem-v2-*
+          path: artefatos
+      - run: PYTHONPATH=pipeline/src python pipeline/scripts/merge_validated_data.py --artefatos artefatos --destino publicacao/dados/v2
+      - name: Commit da base agregada
+        working-directory: publicacao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/v2
+          if ! git diff --cached --quiet; then
+            git commit -m "Dados v2: histórico validado"
+            git push origin HEAD:refs/heads/data/microdados-v2
+          fi

@@ -1,0 +1,404 @@
+{
+  "schema_version": "2.0.0",
+  "status": "referencia_provisoria",
+  "alerta": "Catálogo de espelho público, ainda não conferido contra o ZIP oficial. Não contém estatísticas de resposta.",
+  "anos": [
+    {
+      "ano": 2009,
+      "status": "referencia_provisoria",
+      "n_itens": 364,
+      "n_itens_com_codigo": 359,
+      "n_itens_com_tri": 354,
+      "n_posicoes": 1440,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 91,
+        "CN": 90,
+        "LC": 93,
+        "MT": 90
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2009/ITENS_PROVA_2009.csv",
+        "git_blob_sha": "d96b8e75a44fcb8cd4b62ffe4d33d950d895f14a",
+        "sha256": "39646b0adca6fe2a1ecc2964416e91052a70293364e53ed7d5b7c7340198713d",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2009.json"
+    },
+    {
+      "ano": 2010,
+      "status": "referencia_provisoria",
+      "n_itens": 370,
+      "n_itens_com_codigo": 370,
+      "n_itens_com_tri": 347,
+      "n_posicoes": 1480,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 90,
+        "LC": 100,
+        "MT": 90
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2010/ITENS_PROVA_2010.csv",
+        "git_blob_sha": "6c5fa72e37182c182dd0d5637f90534527f8ce8f",
+        "sha256": "ae70ffe310b5e9f9bfa5d8fd3a952c7977ab55018c680e638e92da86ccd75938",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2010.json"
+    },
+    {
+      "ano": 2011,
+      "status": "referencia_provisoria",
+      "n_itens": 370,
+      "n_itens_com_codigo": 370,
+      "n_itens_com_tri": 354,
+      "n_posicoes": 925,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 90,
+        "LC": 100,
+        "MT": 90
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2011/ITENS_PROVA_2011.csv",
+        "git_blob_sha": "5bb9cc16a2be09378c01105a81886acbdf21e3d5",
+        "sha256": "13fe428f16f75c3ec0819ef15e61e8541a2aaaf8474679fe83564a517f71b4a5",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2011.json"
+    },
+    {
+      "ano": 2012,
+      "status": "referencia_provisoria",
+      "n_itens": 460,
+      "n_itens_com_codigo": 460,
+      "n_itens_com_tri": 460,
+      "n_posicoes": 1015,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 90,
+        "LC": 145,
+        "MT": 135
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2012/ITENS_PROVA_2012.csv",
+        "git_blob_sha": "a5642a389407b29ff02b02d2b86596b5d2f2fd3a",
+        "sha256": "f943c4557ce78704c15620a031b95d867c0781559935d5060b311ab2f8698a72",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2012.json"
+    },
+    {
+      "ano": 2013,
+      "status": "referencia_provisoria",
+      "n_itens": 393,
+      "n_itens_com_codigo": 393,
+      "n_itens_com_tri": 392,
+      "n_posicoes": 1295,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 91,
+        "CN": 101,
+        "LC": 101,
+        "MT": 100
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2013/ITENS_PROVA_2013.csv",
+        "git_blob_sha": "6adebefe3212d12a8c99c4f852b4cd5be9500879",
+        "sha256": "892aaa9127821d4f34a6a6f90771c7f84df431b4c2649433bdbd7967a86c41fc",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2013.json"
+    },
+    {
+      "ano": 2014,
+      "status": "referencia_provisoria",
+      "n_itens": 566,
+      "n_itens_com_codigo": 566,
+      "n_itens_com_tri": 562,
+      "n_posicoes": 1665,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 135,
+        "CN": 143,
+        "LC": 150,
+        "MT": 138
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2014/ITENS_PROVA_2014.csv",
+        "git_blob_sha": "dbfe4608f71e3e794d2523b964adcfb413df089b",
+        "sha256": "7db923724d32c11a6b75a54090e55b33da2843649d365db9e56ab6cccd5aeff7",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2014.json"
+    },
+    {
+      "ano": 2015,
+      "status": "referencia_provisoria",
+      "n_itens": 392,
+      "n_itens_com_codigo": 392,
+      "n_itens_com_tri": 392,
+      "n_posicoes": 2775,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 103,
+        "LC": 103,
+        "MT": 96
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2015/ITENS_PROVA_2015.csv",
+        "git_blob_sha": "479050943ea54941fab1e2cc5704a09d29549193",
+        "sha256": "c294729aa33d931dba12953c110a564857db3f30fb44ba9540e42b9729d99eeb",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2015.json"
+    },
+    {
+      "ano": 2016,
+      "status": "referencia_provisoria",
+      "n_itens": 393,
+      "n_itens_com_codigo": 393,
+      "n_itens_com_tri": 389,
+      "n_posicoes": 2590,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 92,
+        "CN": 108,
+        "LC": 100,
+        "MT": 93
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2016/ITENS_PROVA_2016.csv",
+        "git_blob_sha": "d93df8c0cd13b9274ae3fcd85cac3bc6b48dc1ef",
+        "sha256": "43e6006cd2af0ceb443e7ea036d0853319b8eefdc8b66581b16919b27fb5f2d7",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2016.json"
+    },
+    {
+      "ano": 2017,
+      "status": "referencia_provisoria",
+      "n_itens": 553,
+      "n_itens_com_codigo": 553,
+      "n_itens_com_tri": 553,
+      "n_posicoes": 1850,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 131,
+        "CN": 143,
+        "LC": 143,
+        "MT": 136
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2017/ITENS_PROVA_2017.csv",
+        "git_blob_sha": "c9bd04405104ba1aad09a057c6de277ea64ca124",
+        "sha256": "29c093322011ac235744334166f0e30e109dc4b8b87b3f0b15f422572c8166f0",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2017.json"
+    },
+    {
+      "ano": 2018,
+      "status": "referencia_provisoria",
+      "n_itens": 383,
+      "n_itens_com_codigo": 383,
+      "n_itens_com_tri": 380,
+      "n_posicoes": 1850,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 91,
+        "CN": 100,
+        "LC": 100,
+        "MT": 92
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2018/ITENS_PROVA_2018.csv",
+        "git_blob_sha": "6cce612cddf66ba8b66918a130fbc402e21f34af",
+        "sha256": "330d2a26ba963ba84519f4c0783a06298e17818bd6069f5ad7dcef21319184c5",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2018.json"
+    },
+    {
+      "ano": 2019,
+      "status": "referencia_provisoria",
+      "n_itens": 373,
+      "n_itens_com_codigo": 373,
+      "n_itens_com_tri": 366,
+      "n_posicoes": 1945,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 92,
+        "LC": 100,
+        "MT": 91
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2019/ITENS_PROVA_2019.csv",
+        "git_blob_sha": "17c85553ecf160e16c3daa446fb9f8440399e1a0",
+        "sha256": "2c7af4a732917d896944860f8c4a04fccb62094eea74fa0c3a343a4e4cc8ccc5",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2019.json"
+    },
+    {
+      "ano": 2020,
+      "status": "referencia_provisoria",
+      "n_itens": 582,
+      "n_itens_com_codigo": 582,
+      "n_itens_com_tri": 576,
+      "n_posicoes": 4415,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 135,
+        "CN": 150,
+        "LC": 150,
+        "MT": 147
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2020/ITENS_PROVA_2020.csv",
+        "git_blob_sha": "0a96dcf128c176128961fa6ce30d1825d36ed016",
+        "sha256": "8dd629c9524df5f72f1080653ad3eac697ddf2ffe21ebe2bb22d729cf0b69345",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2020.json"
+    },
+    {
+      "ano": 2021,
+      "status": "referencia_provisoria",
+      "n_itens": 401,
+      "n_itens_com_codigo": 400,
+      "n_itens_com_tri": 394,
+      "n_posicoes": 5365,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 105,
+        "LC": 110,
+        "MT": 96
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2021/ITENS_PROVA_2021.csv",
+        "git_blob_sha": "c3e56d7e967475ab3a726df924e7fcb8604f7fb4",
+        "sha256": "0bf2e0bb2c4faa4fd2bb60835523864d1333e759d81d084a600c38736773bf26",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2021.json"
+    },
+    {
+      "ano": 2022,
+      "status": "referencia_provisoria",
+      "n_itens": 381,
+      "n_itens_com_codigo": 381,
+      "n_itens_com_tri": 373,
+      "n_posicoes": 5365,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 91,
+        "LC": 104,
+        "MT": 96
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2022/ITENS_PROVA_2022.csv",
+        "git_blob_sha": "608b81a8530eb5b9d797a00f0174690ee82032b9",
+        "sha256": "200c8f27f4e400c8a60d3b6a0842e411de208264ba06b09fa1bfc10ace4e8693",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2022.json"
+    },
+    {
+      "ano": 2023,
+      "status": "referencia_provisoria",
+      "n_itens": 381,
+      "n_itens_com_codigo": 381,
+      "n_itens_com_tri": 379,
+      "n_posicoes": 5550,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 94,
+        "LC": 102,
+        "MT": 95
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2023/ITENS_PROVA_2023.csv",
+        "git_blob_sha": "6f0976d87bdca15e1b1f3f7562ccac64ac9dcdaf",
+        "sha256": "53e7dcec6ce95f8fac8bb7ff4df7a7e95630a5233fd19e0245dd9d36ed00aae9",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2023.json"
+    },
+    {
+      "ano": 2024,
+      "status": "referencia_provisoria",
+      "n_itens": 381,
+      "n_itens_com_codigo": 381,
+      "n_itens_com_tri": 379,
+      "n_posicoes": 5550,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 90,
+        "CN": 95,
+        "LC": 101,
+        "MT": 95
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2024/ITENS_PROVA_2024.csv",
+        "git_blob_sha": "b83a02ad46f5426ab158a972649ac2c63a9d23c9",
+        "sha256": "6e36141d806f3e67e9d842f92672d7f3fd305048b4ee6ae019f6bdaba682fd3c",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2024.json"
+    },
+    {
+      "ano": 2025,
+      "status": "referencia_provisoria",
+      "n_itens": 565,
+      "n_itens_com_codigo": 565,
+      "n_itens_com_tri": 559,
+      "n_posicoes": 6105,
+      "n_itens_com_estatisticas": 0,
+      "por_area": {
+        "CH": 135,
+        "CN": 137,
+        "LC": 153,
+        "MT": 140
+      },
+      "origem": {
+        "tipo": "espelho_publico_nao_verificado",
+        "url": "https://github.com/HenriqueLindemann/analise-enem/blob/main/src/tri_enem/data/itens/2025/ITENS_PROVA_2025.csv",
+        "git_blob_sha": "46a56060869c23c1b535bfd29f7f395ea63973a4",
+        "sha256": "b3cbe87dab85e2811b3136c7c801450de3d6658556af03f0055b4d4f0cb0ca73",
+        "fonte_primaria": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
+      },
+      "arquivo": "2025.json"
+    }
+  ],
+  "totais": {
+    "n_itens": 7308,
+    "n_itens_com_codigo": 7302,
+    "n_itens_com_tri": 7209,
+    "n_posicoes": 51180
+  }
+}
