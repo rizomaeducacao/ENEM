@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.0.0",
+  "ano": 2012,
+  "status": "validado_inep",
+  "origem": {
+    "tipo": "inep_download_integral",
+    "pagina": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem",
+    "url": "https://download.inep.gov.br/microdados/microdados_enem_2012.zip",
+    "url_final": "https://download.inep.gov.br/microdados/microdados_enem_2012.zip",
+    "sha256_zip": "88d943922a66013d20c51fe40b72b9bd391b60ad264312fd169f8a19a4926e67",
+    "bytes_zip": 689971711,
+    "itens": {
+      "arquivo": "DADOS/ITENS_PROVA_2012.csv",
+      "bytes_descompactados": 57378,
+      "crc32": "063b62b4"
+    },
+    "resultados": {
+      "arquivo": "DADOS/MICRODADOS_ENEM_2012.csv",
+      "bytes_descompactados": 2977613294,
+      "crc32": "ed48c471"
+    }
+  },
+  "data_processamento_utc": "2026-12-12T00:54:21.945019+00:00",
+  "commit_pipeline": "fc0fafb74e512eb8a35c7ee277c68fd9583a6df7",
+  "catalogo": {
+    "linhas_itens": 1015,
+    "itens_variantes": 460,
+    "itens_com_codigo_distinto_area": 460,
+    "itens_sem_codigo": 0,
+    "itens_com_tri_completa": 460,
+    "por_area": {
+      "CH": 90,
+      "CN": 90,
+      "LC": 145,
+      "MT": 135
+    },
+    "codigos_prova_area": 22,
+    "layouts": 27,
+    "alertas_layout": []
+  },
+  "auditoria_resultados": {
+    "registros_resultados_lidos": 5791065,
+    "areas": {
+      "CH": {
+        "presentes": 4218798,
+        "ausentes": 1568577,
+        "eliminados": 3690,
+        "presenca_desconhecida": 0,
+        "resposta_tamanho_invalido": 0,
+        "registros_ok": 4218565,
+        "slots_mapeados": 189835425,
+        "slots_ambiguos": 0,
+        "notas_ausentes_ou_invalidas": 0,
+        "notas_fora_intervalo_tecnico": 0,
+        "itens_nao_apresentados": 0,
+        "respostas_codigo_desconhecido": 0,
+        "apresentacoes_contadas": 189835425,
+        "registros_gabarito_incompativel": 233,
+        "slots_esperados": 189845910,
+        "cobertura_mapeamento": 0.9999447709987537
+      },
+      "CN": {
+        "presentes": 4218798,
+        "ausentes": 1568577,
+        "eliminados": 3690,
+        "presenca_desconhecida": 0,
+        "resposta_tamanho_invalido": 0,
+        "registros_ok": 4218565,
+        "slots_mapeados": 189835425,
+        "slots_ambiguos": 0,
+        "notas_ausentes_ou_invalidas": 0,
+        "notas_fora_intervalo_tecnico": 0,
+        "itens_nao_apresentados": 0,
+        "respostas_codigo_desconhecido": 0,
+        "apresentacoes_contadas": 189835425,
+        "registros_gabarito_incompativel": 233,
+        "slots_esperados": 189845910,
+        "cobertura_mapeamento": 0.9999447709987537
+      },
+      "LC": {
+        "presentes": 4093884,
+        "ausentes": 1694445,
+        "eliminados": 2736,
+        "presenca_desconhecida": 0,
+        "resposta_tamanho_invalido": 0,
+        "registros_ok": 4093459,
+        "slots_mapeados": 184205655,
+        "slots_ambiguos": 0,
+        "notas_ausentes_ou_invalidas": 0,
+        "notas_fora_intervalo_tecnico": 0,
+        "itens_nao_apresentados": 5,
+        "respostas_codigo_desconhecido": 0,
+        "apresentacoes_contadas": 184205650,
+        "registros_gabarito_incompativel": 425,
+        "slots_esperados": 184224780,
+        "cobertura_mapeamento": 0.9998961866042125
+      },
+      "MT": {
+        "presentes": 4093884,
+        "ausentes": 1694445,
+        "eliminados": 2736,
+        "presenca_desconhecida": 0,
+        "resposta_tamanho_invalido": 0,
+        "registros_ok": 4093459,
+        "slots_mapeados": 184205655,
+        "slots_ambiguos": 0,
+        "notas_ausentes_ou_invalidas": 0,
+        "notas_fora_intervalo_tecnico": 0,
+        "itens_nao_apresentados": 0,
+        "respostas_codigo_desconhecido": 0,
+        "apresentacoes_contadas": 184205655,
+        "registros_gabarito_incompativel": 425,
+        "slots_esperados": 184224780,
+        "cobertura_mapeamento": 0.9998961866042125
+      }
+    },
+    "mapeamento": "CO_PROVA + área + língua + posições ITENS_PROVA + gabarito conferido",
+    "nota": "NU_NOTA da própria área",
+    "limites_tecnicos_nota": [
+      -100,
+      2000
+    ]
+  },
+  "itens_com_estatisticas_publicadas": 185,
+  "amostra_minima": 30,
+  "arquivos": [
+    "indice.json",
+    "itens.csv",
+    "curvas.csv.gz",
+    "posicoes.csv.gz"
+  ],
+  "notas_metodologicas": [
+    "CO_ITEM pode ter variantes: gabarito, abandono ou parâmetros diferentes não são misturados.",
+    "As letras são agregadas entre apresentações com mesmo código/variante; a equivalência textual ainda deve ser conferida no PDF.",
+    "Contagens de respostas A-E, branco e dupla formam o denominador; não apresentado e códigos desconhecidos são separados.",
+    "As faixas de proficiência são calculadas sobre a nota oficial da área, que inclui o desempenho no próprio item.",
+    "Faixas com poucas observações não são publicadas; faixas mais largas são recalculadas sobre as contagens originais.",
+    "Nenhum registro individual é exportado."
+  ]
+}

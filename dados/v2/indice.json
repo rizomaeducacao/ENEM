@@ -2,6 +2,66 @@
   "schema_version": "2.0.0",
   "anos": [
     {
+      "ano": 2010,
+      "status": "validado_inep",
+      "n_itens": 370,
+      "n_itens_com_tri": 347,
+      "n_itens_com_estatisticas": 275,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2010/manifest.json",
+      "indice": "2010/indice.json"
+    },
+    {
+      "ano": 2011,
+      "status": "validado_inep",
+      "n_itens": 370,
+      "n_itens_com_tri": 354,
+      "n_itens_com_estatisticas": 185,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2011/manifest.json",
+      "indice": "2011/indice.json"
+    },
+    {
+      "ano": 2012,
+      "status": "validado_inep",
+      "n_itens": 460,
+      "n_itens_com_tri": 460,
+      "n_itens_com_estatisticas": 185,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2012/manifest.json",
+      "indice": "2012/indice.json"
+    },
+    {
+      "ano": 2013,
+      "status": "validado_inep",
+      "n_itens": 393,
+      "n_itens_com_tri": 392,
+      "n_itens_com_estatisticas": 185,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2013/manifest.json",
+      "indice": "2013/indice.json"
+    },
+    {
+      "ano": 2014,
+      "status": "validado_inep",
+      "n_itens": 566,
+      "n_itens_com_tri": 562,
+      "n_itens_com_estatisticas": 238,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2014/manifest.json",
+      "indice": "2014/indice.json"
+    },
+    {
+      "ano": 2022,
+      "status": "validado_inep",
+      "n_itens": 381,
+      "n_itens_com_tri": 373,
+      "n_itens_com_estatisticas": 380,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2022/manifest.json",
+      "indice": "2022/indice.json"
+    },
+    {
       "ano": 2023,
       "status": "validado_inep",
       "n_itens": 381,
@@ -10,6 +70,16 @@
       "origem_tipo": "inep_download_integral",
       "manifest": "2023/manifest.json",
       "indice": "2023/indice.json"
+    },
+    {
+      "ano": 2024,
+      "status": "validado_inep",
+      "n_itens": 381,
+      "n_itens_com_tri": 379,
+      "n_itens_com_estatisticas": 281,
+      "origem_tipo": "inep_download_integral",
+      "manifest": "2024/manifest.json",
+      "indice": "2024/indice.json"
     }
   ],
   "fonte": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem"
