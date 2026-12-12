@@ -1,8 +1,8 @@
-name: ENEM v2 - Matriz, escala e IA semântica
+name: ENEM v2 - IA semântica neural
 on:
   push:
     branches: [codex/microdados-v2]
-    paths: [".github/workflows/pedagogia-v2.yml", "scripts/pedagogia_v2.py", "scripts/preparar_semantica_v2.py", "scripts/indexar_semantica_v2.mjs"]
+    paths: ["scripts/preparar_semantica_v2.py", "scripts/indexar_semantica_v2.mjs"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,35 +10,6 @@ concurrency:
   group: enem-pedagogia-v2
   cancel-in-progress: false
 jobs:
-  pedagogia:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: pipeline
-      - uses: actions/checkout@v4
-        with:
-          ref: content/microdados-v2
-          path: publicacao
-      - uses: actions/checkout@v4
-        with:
-          ref: data/microdados-v2
-          path: microdados
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - run: pip install -r pipeline/requirements-data.txt
-      - run: PYTHONPATH=pipeline/src python pipeline/scripts/pedagogia_v2.py --data microdados/dados/v2 --saida publicacao/dados/v2-pedagogia
-      - name: Publicar matriz e escala pedagógica
-        working-directory: publicacao
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add dados/v2-pedagogia
-          if ! git diff --cached --quiet; then git commit -m 'Publica matriz oficial e escala min-max por área'; git pull --rebase origin content/microdados-v2; git push origin HEAD:refs/heads/content/microdados-v2; fi
   semantica:
     runs-on: ubuntu-latest
     timeout-minutes: 90

@@ -5,6 +5,7 @@ import math, time
 from enem_v2.source import inep_tls_context
 URL="https://download.inep.gov.br/enem/outros_documentos/enem_matriz_referencia.pdf"
 AREAS=["LC","MT","CN","CH"]
+REPORT="https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/relatorio_pedagogico_enem_2009_2010.pdf"
 
 def parse_matrix(text):
     # The four ordered H1–H30 sequences occur before the objects of knowledge.
@@ -23,7 +24,13 @@ def parse_matrix(text):
             # Skills end with a full stop; strip following line headings and page numbers.
             raw=re.sub(r"(?m)^\s*\d{1,3}\s*$"," ",raw)
             clean=" ".join(raw.split())
-            if len(clean)<15 or len(clean)>650:raise ValueError(f"Texto suspeito {area} H{j+1}: {len(clean)}")
+            # Each published skill is one sentence. Avoid unrelated paragraphs/footers.
+            stop=re.search(r"\.(?=\s|$)",clean)
+            if stop:clean=clean[:stop.end()]
+            # PDF with scrambled font maps can appear to have H1..H30 while
+            # producing unreadable text. Never publish gibberish.
+            ratio=sum(c.isascii() or c in "áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ–—º°“”" for c in clean)/max(1,len(clean))
+            if len(clean)<15 or len(clean)>650 or ratio<.98 or any(ord(c)<32 for c in clean):raise ValueError(f"Texto suspeito {area} H{j+1}: {len(clean)}")
             skills[str(j+1)]=clean
         result[area]=skills
     if set(result)!=set(AREAS) or any(len(x)!=30 for x in result.values()):raise ValueError("Matriz não contém as 120 habilidades esperadas")
@@ -42,7 +49,13 @@ def ranges(root):
             for q in items:
                 b=(q.get("tri") or {}).get("b_em_pontos_enem")
                 if not q.get("anulado_ou_abandonado") and isinstance(b,(int,float)) and math.isfinite(b):dst.append(b)
-    return {"schema":1,"metodo":"minmax_b_por_area","anos_validados":sorted(years),"areas":{a:{"min":min(v),"max":max(v),"n":len(v)} for a,v in result.items() if v},"nota":"Escala pedagógica de 0 a 10 por área, usando mínimo e máximo dos parâmetros b em pontos ENEM de itens não anulados das edições validadas. Não é uma escala oficial de notas, nem percentual de acertos."}
+    def summary(v):
+        v=sorted(v)
+        def q(p):
+            i=(len(v)-1)*p;lo=int(i);hi=min(lo+1,len(v)-1)
+            return round(v[lo]+(v[hi]-v[lo])*(i-lo),3)
+        return {"min":v[0],"max":v[-1],"n":len(v),"quintis":[q(.2),q(.4),q(.6),q(.8)]}
+    return {"schema":2,"metodo":"minmax_b_por_area_e_quintis","anos_validados":sorted(years),"areas":{a:summary(v) for a,v in result.items() if v},"nota":"Escala pedagógica de 0 a 10 por área, usando mínimo e máximo dos parâmetros b em pontos ENEM de itens não anulados das edições validadas. As categorias qualitativas usam quintis de b da mesma área. Não é uma escala oficial de notas, nem percentual de acertos."}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--saida",type=Path,required=True);p.add_argument("--pdf",type=Path);a=p.parse_args()
@@ -52,7 +65,7 @@ def main():
         if not a.pdf:
             for attempt in range(5):
                 try:
-                    req=urllib.request.Request(URL,headers={"User-Agent":"Banco ENEM - educacao; pesquisa"})
+                    req=urllib.request.Request(REPORT,headers={"User-Agent":"Banco ENEM - educacao; pesquisa"})
                     with urllib.request.urlopen(req,context=inep_tls_context(),timeout=90) as resp:pdf.write_bytes(resp.read())
                     if pdf.read_bytes()[:4]!=b"%PDF":raise ValueError("Resposta não é PDF")
                     break
@@ -62,7 +75,7 @@ def main():
                     time.sleep(3+attempt*3)
         text=subprocess.check_output(["pdftotext","-layout",str(pdf),"-"],text=True)
         mat=parse_matrix(text)
-        (a.saida/"habilidades.json").write_text(json.dumps({"fonte":URL,"matriz":mat},ensure_ascii=False,indent=2)+"\n")
+        (a.saida/"habilidades.json").write_text(json.dumps({"fonte":URL,"fonte_transcricao":REPORT,"matriz":mat},ensure_ascii=False,indent=2)+"\n")
         for area,h in mat.items(): print(area,"H1:",h["1"][:70],"H30:",h["30"][:70])
     r=ranges(a.data);(a.saida/"escala.json").write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n");print(r)
 if __name__=="__main__":main()
