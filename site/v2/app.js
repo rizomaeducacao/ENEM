@@ -102,7 +102,7 @@ async function runAI(){
   if(token!==aiToken)return;
   aiEmbed=embed;await recomputeAI(token,embed);
  }catch(e){if(token===aiToken){set("ai-status","Busca não concluída: "+String(e.message||e)+(engine==="neural"?" Tente o modelo contextual leve.":""));aiScores=new Map();applyFilters()}}
- finally{if(token===aiToken){aiBusy=false;$("ai-go").disabled=false}}
+ finally{if(token===aiToken){aiBusy=false;$("ai-go").disabled=false;renderList()}}
 }
 function applyFilters(){
  if(!yearData)return;const query=searchMode==="word"?$("search").value.trim():"",skill=$("skill").value,diff=$("difficulty").value,disc=$("discipline").value,topic=$("topic").value;

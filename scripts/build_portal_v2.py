@@ -1,6 +1,7 @@
 """Build reproducível do portal estático, incluindo dependências de exportação."""
 from pathlib import Path
 import shutil
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist'
@@ -31,7 +32,11 @@ neural=VENDOR/'neural';neural.mkdir()
 td=deps/'@huggingface'/'transformers'/'dist'
 module=next((td/name for name in ('transformers.web.min.js','transformers.web.js') if (td/name).is_file()),None)
 if not module:raise RuntimeError('Transformers.js browser runtime ausente')
-shutil.copyfile(module,neural/'transformers.web.min.js')
+# Resolve the package's bare ONNX imports for module workers, which do not
+# inherit document import maps. Leave only browser-compatible imports.
+subprocess.run([str(deps/'.bin'/'esbuild'),str(module),'--bundle',
+    '--platform=browser','--format=esm','--minify',
+    '--outfile='+str(neural/'transformers.web.min.js')],check=True)
 for runtime in (td,deps/'onnxruntime-web'/'dist'):
     if not runtime.is_dir():continue
     for src in runtime.glob('ort-wasm-simd-threaded*'):

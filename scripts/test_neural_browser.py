@@ -25,7 +25,8 @@ with sync_playwright() as p:
     page.locator('#ai-query').fill('uma questão de geografia que trata do crescimento de cidades, periferias e falta de moradia')
     page.locator('#ai-go').click()
     try:
-        expect(page.locator('#ai-status')).to_contain_text('resultados por afinidade',timeout=360000)
+        page.wait_for_function("/resultados por afinidade|Busca não concluída/.test(document.getElementById('ai-status').textContent)",timeout=360000)
+        expect(page.locator('#ai-status')).to_contain_text('resultados por afinidade')
     except Exception:
         print('AI STATUS:',page.locator('#ai-status').inner_text(),flush=True)
         raise
