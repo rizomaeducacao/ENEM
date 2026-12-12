@@ -1,0 +1,1978 @@
+{
+  "schema": 1,
+  "versao": "1.0.0",
+  "disciplinas": {
+    "geografia": {
+      "area": "CH",
+      "label": "Geografia"
+    },
+    "historia": {
+      "area": "CH",
+      "label": "História"
+    },
+    "sociologia": {
+      "area": "CH",
+      "label": "Sociologia"
+    },
+    "filosofia": {
+      "area": "CH",
+      "label": "Filosofia"
+    },
+    "biologia": {
+      "area": "CN",
+      "label": "Biologia"
+    },
+    "quimica": {
+      "area": "CN",
+      "label": "Química"
+    },
+    "fisica": {
+      "area": "CN",
+      "label": "Física"
+    },
+    "portugues": {
+      "area": "LC",
+      "label": "Língua Portuguesa"
+    },
+    "literatura": {
+      "area": "LC",
+      "label": "Literatura"
+    },
+    "artes": {
+      "area": "LC",
+      "label": "Artes"
+    },
+    "educacao_fisica": {
+      "area": "LC",
+      "label": "Educação Física"
+    },
+    "ingles": {
+      "area": "LC",
+      "label": "Inglês"
+    },
+    "espanhol": {
+      "area": "LC",
+      "label": "Espanhol"
+    },
+    "comunicacao": {
+      "area": "LC",
+      "label": "Comunicação e mídias"
+    },
+    "matematica": {
+      "area": "MT",
+      "label": "Matemática"
+    }
+  },
+  "assuntos": {
+    "geografia.cartografia": {
+      "disciplina": "geografia",
+      "label": "Cartografia e orientação",
+      "fortes": [
+        "cartograf*",
+        "projecao cartografica",
+        "latitude",
+        "longitude",
+        "coordenadas geograficas",
+        "fuso horario",
+        "escala cartografica",
+        "geoprocessamento",
+        "sensoriamento remoto",
+        "rosa dos ventos"
+      ],
+      "apoio": [
+        "mapa",
+        "meridiano",
+        "paralelo",
+        "orientacao",
+        "escala",
+        "imagem de satelite",
+        "representacao espacial"
+      ]
+    },
+    "geografia.clima": {
+      "disciplina": "geografia",
+      "label": "Climatologia e atmosfera",
+      "fortes": [
+        "climat*",
+        "ilha de calor",
+        "inversao termica",
+        "el nino",
+        "la nina",
+        "massas de ar",
+        "efeito estufa",
+        "precipitacao",
+        "chuvas orograficas",
+        "microclima",
+        "ciclone",
+        "temperatura atmosferica",
+        "clima urbano",
+        "ilhas de calor",
+        "clima tropical",
+        "clima semiarido"
+      ],
+      "apoio": [
+        "temperatura",
+        "umidade",
+        "chuva",
+        "vento",
+        "atmosfera",
+        "pressao atmosferica",
+        "tempo atmosferico",
+        "frente fria",
+        "seca"
+      ]
+    },
+    "geografia.relevo": {
+      "disciplina": "geografia",
+      "label": "Geomorfologia, solos e geologia",
+      "fortes": [
+        "geomorf*",
+        "relevo",
+        "placas tectonicas",
+        "intemperismo",
+        "erosao do solo",
+        "movimento de massa",
+        "vulcan*",
+        "terremoto",
+        "sedimentacao",
+        "rochas",
+        "estrutura geologica"
+      ],
+      "apoio": [
+        "solo",
+        "erosao",
+        "encosta",
+        "planalto",
+        "planicie",
+        "bacia sedimentar",
+        "declividade",
+        "assoreamento",
+        "minerais"
+      ]
+    },
+    "geografia.hidrografia": {
+      "disciplina": "geografia",
+      "label": "Hidrografia e recursos hídricos",
+      "fortes": [
+        "bacia hidrografica",
+        "hidrograf*",
+        "aquifero",
+        "rio efluente",
+        "rio influente",
+        "mata ciliar",
+        "vazao",
+        "recursos hidricos",
+        "ciclo hidrologico",
+        "divisor de aguas"
+      ],
+      "apoio": [
+        "rio",
+        "nascentes",
+        "agua",
+        "enchente",
+        "inundacao",
+        "drenagem",
+        "reservatorio",
+        "represa",
+        "afluente",
+        "assoreamento"
+      ]
+    },
+    "geografia.vegetacao": {
+      "disciplina": "geografia",
+      "label": "Biomas e paisagens naturais",
+      "fortes": [
+        "bioma*",
+        "cerrado",
+        "caatinga",
+        "pampa",
+        "mata atlantica",
+        "floresta amazonica",
+        "vegetacao nativa",
+        "dominio morfoclimatico",
+        "savana",
+        "manguezal",
+        "tundra"
+      ],
+      "apoio": [
+        "vegetacao",
+        "floresta",
+        "desmatamento",
+        "biodiversidade",
+        "paisagem",
+        "semiarido",
+        "ecossistema"
+      ]
+    },
+    "geografia.urbano": {
+      "disciplina": "geografia",
+      "label": "Urbanização e geografia urbana",
+      "fortes": [
+        "urbaniz*",
+        "metropol*",
+        "segregacao socioespacial",
+        "espaco urbano",
+        "mobilidade urbana",
+        "gentrific*",
+        "conurbacao",
+        "rede urbana",
+        "especulacao imobiliaria",
+        "favel*",
+        "megalopole",
+        "segregacao espacial",
+        "segregacao urbana",
+        "problemas urbanos",
+        "metropole*"
+      ],
+      "apoio": [
+        "cidade*",
+        "urbano*",
+        "periferia",
+        "moradia",
+        "habitacao",
+        "infraestrutura",
+        "transporte publico",
+        "saneamento",
+        "solo urbano",
+        "centro urbano"
+      ]
+    },
+    "geografia.agrario": {
+      "disciplina": "geografia",
+      "label": "Geografia agrária e espaço rural",
+      "fortes": [
+        "agrari*",
+        "agronegocio",
+        "latifundio",
+        "reforma agraria",
+        "agricultura familiar",
+        "estrutura fundiaria",
+        "concentracao fundiaria",
+        "monocultura",
+        "fronteira agricola",
+        "espaco rural",
+        "agropecuaria",
+        "exodo rural"
+      ],
+      "apoio": [
+        "agricultura",
+        "campones",
+        "campo",
+        "terra",
+        "pecuaria",
+        "producao agricola",
+        "trabalhador rural",
+        "cultivo",
+        "irrigacao"
+      ]
+    },
+    "geografia.demografia": {
+      "disciplina": "geografia",
+      "label": "Demografia e população",
+      "fortes": [
+        "demograf*",
+        "transicao demografica",
+        "taxa de natalidade",
+        "taxa de mortalidade",
+        "envelhecimento populacional",
+        "piramide etaria",
+        "crescimento vegetativo",
+        "fecundidade",
+        "densidade demografica"
+      ],
+      "apoio": [
+        "populacao",
+        "habitantes",
+        "expectativa de vida",
+        "idosos",
+        "trabalhadores",
+        "estrutura etaria",
+        "censo"
+      ]
+    },
+    "geografia.migracoes": {
+      "disciplina": "geografia",
+      "label": "Migrações e mobilidade humana",
+      "fortes": [
+        "migrac*",
+        "migrant*",
+        "imigr*",
+        "emigr*",
+        "refugiad*",
+        "deslocamento populacional",
+        "exodo rural",
+        "fluxo migratorio",
+        "diáspora",
+        "nomadismo"
+      ],
+      "apoio": [
+        "fronteira",
+        "deslocamento",
+        "asilo",
+        "acolhimento",
+        "mobilidade",
+        "populacao",
+        "trabalho"
+      ]
+    },
+    "geografia.geopolitica": {
+      "disciplina": "geografia",
+      "label": "Geopolítica e relações internacionais",
+      "fortes": [
+        "geopolit*",
+        "guerra fria",
+        "ordem mundial",
+        "conflito territorial",
+        "hegemonia",
+        "bloco economico",
+        "onu",
+        "otan",
+        "mercosul",
+        "uniao europeia",
+        "brics",
+        "imperialismo",
+        "fronteira internacional",
+        "territorio nacional"
+      ],
+      "apoio": [
+        "soberania",
+        "fronteira",
+        "potencia",
+        "estado nacional",
+        "conflito",
+        "territorio",
+        "diplomatic*",
+        "militar",
+        "guerra"
+      ]
+    },
+    "geografia.globalizacao": {
+      "disciplina": "geografia",
+      "label": "Globalização, redes e comércio",
+      "fortes": [
+        "globaliz*",
+        "multinaciona*",
+        "transnaciona*",
+        "cadeia produtiva",
+        "divisao internacional do trabalho",
+        "fluxos globais",
+        "comercio internacional",
+        "mercado mundial",
+        "redes geograficas"
+      ],
+      "apoio": [
+        "capital",
+        "circulacao",
+        "tecnologia",
+        "mercado",
+        "consumo",
+        "transporte",
+        "comunicacao",
+        "internacional",
+        "fluxos"
+      ]
+    },
+    "geografia.industria": {
+      "disciplina": "geografia",
+      "label": "Industrialização e economia",
+      "fortes": [
+        "industrializ*",
+        "industrial*",
+        "fordismo",
+        "toyotismo",
+        "revolucao industrial",
+        "desindustrializacao",
+        "industria de base",
+        "localizacao industrial",
+        "setor terciario",
+        "setor primario",
+        "setor secundario"
+      ],
+      "apoio": [
+        "producao",
+        "fabrica*",
+        "emprego",
+        "capital",
+        "tecnologia",
+        "energia",
+        "trabalho",
+        "economia",
+        "mercadorias"
+      ]
+    },
+    "geografia.ambiente": {
+      "disciplina": "geografia",
+      "label": "Questões ambientais e sustentabilidade",
+      "fortes": [
+        "sustentabilidade",
+        "desmatamento",
+        "degradacao ambiental",
+        "mudancas climaticas",
+        "aquecimento global",
+        "desertificacao",
+        "justica ambiental",
+        "unidade de conservacao",
+        "impacto ambiental",
+        "poluicao ambiental",
+        "socioambiental"
+      ],
+      "apoio": [
+        "ambiente",
+        "ambiental",
+        "recursos naturais",
+        "residuos",
+        "conservacao",
+        "preservacao",
+        "poluicao",
+        "desastre",
+        "emissao",
+        "biodiversidade"
+      ]
+    },
+    "geografia.energia": {
+      "disciplina": "geografia",
+      "label": "Energia e recursos naturais",
+      "fortes": [
+        "matriz energetica",
+        "energia renovavel",
+        "energia eolica",
+        "energia solar",
+        "hidreletrica",
+        "combustiveis fosseis",
+        "petroleo",
+        "extrativismo",
+        "mineracao",
+        "carvao mineral",
+        "biocombustivel"
+      ],
+      "apoio": [
+        "energia",
+        "gas natural",
+        "recursos naturais",
+        "producao",
+        "minerais",
+        "geracao",
+        "usina"
+      ]
+    },
+    "geografia.regional": {
+      "disciplina": "geografia",
+      "label": "Território brasileiro e regionalização",
+      "fortes": [
+        "regionaliz*",
+        "regiao brasileira",
+        "nordeste brasileiro",
+        "amazonia legal",
+        "fronteira brasileira",
+        "integracao regional",
+        "formacao territorial",
+        "sertao",
+        "territorio brasileiro",
+        "regiao metropolitana"
+      ],
+      "apoio": [
+        "brasil",
+        "regiao",
+        "territorio",
+        "paisagem",
+        "espaco geografico",
+        "estado",
+        "identidade regional"
+      ]
+    },
+    "historia.antiga": {
+      "disciplina": "historia",
+      "label": "Antiguidade",
+      "fortes": [
+        "grecia antiga",
+        "roma antiga",
+        "imperio romano",
+        "republica romana",
+        "polis grega",
+        "atenas",
+        "esparta",
+        "egito antigo",
+        "mesopotamia",
+        "antiguidade"
+      ],
+      "apoio": [
+        "romano*",
+        "grego*",
+        "escravidao",
+        "imperio",
+        "cidade estado"
+      ]
+    },
+    "historia.medieval": {
+      "disciplina": "historia",
+      "label": "Idade Média",
+      "fortes": [
+        "feudal*",
+        "servidao",
+        "senhor feudal",
+        "idade media",
+        "cruzadas",
+        "bizantino",
+        "reinos germanicos",
+        "vassalagem"
+      ],
+      "apoio": [
+        "igreja",
+        "clero",
+        "nobreza",
+        "camponeses",
+        "castelo",
+        "medieval"
+      ]
+    },
+    "historia.moderna": {
+      "disciplina": "historia",
+      "label": "Idade Moderna e revoluções",
+      "fortes": [
+        "renascimento",
+        "reforma protestante",
+        "absolutismo",
+        "mercantilismo",
+        "iluminismo",
+        "revolucao francesa",
+        "revolucao inglesa",
+        "antigo regime",
+        "grandes navegacoes"
+      ],
+      "apoio": [
+        "monarquia",
+        "burguesia",
+        "colonialismo",
+        "revolucao",
+        "liberalismo"
+      ]
+    },
+    "historia.colonial": {
+      "disciplina": "historia",
+      "label": "Brasil colonial e escravidão",
+      "fortes": [
+        "brasil colonial",
+        "colonizacao portuguesa",
+        "engenho",
+        "capitanias hereditarias",
+        "bandeirantes",
+        "escraviz*",
+        "trafico negreiro",
+        "quilomb*",
+        "inconfidencia mineira",
+        "economia colonial"
+      ],
+      "apoio": [
+        "colonial",
+        "escravidao",
+        "colonia",
+        "metropole",
+        "indigena",
+        "portugueses",
+        "acucar",
+        "ouro"
+      ]
+    },
+    "historia.imperio": {
+      "disciplina": "historia",
+      "label": "Brasil Império",
+      "fortes": [
+        "brasil imperio",
+        "segundo reinado",
+        "primeiro reinado",
+        "periodo regencial",
+        "dom pedro",
+        "lei aurea",
+        "abolicionismo",
+        "guerra do paraguai",
+        "independencia do brasil"
+      ],
+      "apoio": [
+        "imperio",
+        "monarquia",
+        "abolicao",
+        "escravidao",
+        "regencia",
+        "independencia"
+      ]
+    },
+    "historia.republica": {
+      "disciplina": "historia",
+      "label": "Brasil República",
+      "fortes": [
+        "republica velha",
+        "era vargas",
+        "estado novo",
+        "ditadura militar",
+        "regime militar",
+        "golpe de 1964",
+        "redemocratizacao",
+        "diretas ja",
+        "constituicao de 1988",
+        "tenentismo",
+        "canudos",
+        "contestado"
+      ],
+      "apoio": [
+        "republica",
+        "vargas",
+        "militar",
+        "governo",
+        "eleicoes",
+        "democracia",
+        "trabalhismo"
+      ]
+    },
+    "historia.contemporanea": {
+      "disciplina": "historia",
+      "label": "História contemporânea",
+      "fortes": [
+        "primeira guerra mundial",
+        "segunda guerra mundial",
+        "revolucao russa",
+        "nazismo",
+        "fascismo",
+        "guerra fria",
+        "descolonizacao",
+        "apartheid",
+        "revolucao cubana",
+        "holocausto"
+      ],
+      "apoio": [
+        "guerra",
+        "revolucao",
+        "imperialismo",
+        "socialismo",
+        "seculo xx",
+        "ditadura"
+      ]
+    },
+    "historia.memoria": {
+      "disciplina": "historia",
+      "label": "Patrimônio, memória e cultura histórica",
+      "fortes": [
+        "patrimonio historico",
+        "memoria coletiva",
+        "memoria historica",
+        "historiograf*",
+        "fontes historicas",
+        "patrimonio cultural",
+        "arqueologia"
+      ],
+      "apoio": [
+        "memoria",
+        "identidade",
+        "museu",
+        "monumento",
+        "tradicao",
+        "documento",
+        "passado"
+      ]
+    },
+    "sociologia.trabalho": {
+      "disciplina": "sociologia",
+      "label": "Trabalho e relações sociais",
+      "fortes": [
+        "divisao social do trabalho",
+        "precariz*",
+        "uberiz*",
+        "trabalho informal",
+        "trabalho assalariado",
+        "alienacao",
+        "mais valia",
+        "classe trabalhadora",
+        "fordismo",
+        "toyotismo",
+        "sindicalismo",
+        "relacoes de trabalho"
+      ],
+      "apoio": [
+        "trabalho",
+        "trabalhadores",
+        "emprego",
+        "capital",
+        "salario",
+        "producao",
+        "desemprego",
+        "direitos trabalhistas"
+      ]
+    },
+    "sociologia.cultura": {
+      "disciplina": "sociologia",
+      "label": "Cultura, identidade e diversidade",
+      "fortes": [
+        "etnocentrismo",
+        "relativismo cultural",
+        "identidade cultural",
+        "diversidade cultural",
+        "industria cultural",
+        "socializacao",
+        "cultura de massa",
+        "apropriacao cultural",
+        "multiculturalismo"
+      ],
+      "apoio": [
+        "cultura",
+        "identidade",
+        "costumes",
+        "tradicao",
+        "valores",
+        "sociedade",
+        "diversidade",
+        "estereotipo"
+      ]
+    },
+    "sociologia.desigualdade": {
+      "disciplina": "sociologia",
+      "label": "Estratificação, desigualdade e racismo",
+      "fortes": [
+        "desigualdade social",
+        "estratificacao social",
+        "mobilidade social",
+        "exclusao social",
+        "racismo",
+        "discriminacao racial",
+        "segregacao",
+        "classe social",
+        "desigualdade de genero",
+        "patriarcado",
+        "classes populares",
+        "oposicao de classes",
+        "classe dominante",
+        "classes sociais",
+        "burguesia"
+      ],
+      "apoio": [
+        "pobreza",
+        "desigualdade",
+        "classe",
+        "privilegio",
+        "genero",
+        "discriminacao",
+        "exclusao"
+      ]
+    },
+    "sociologia.cidadania": {
+      "disciplina": "sociologia",
+      "label": "Cidadania, direitos e movimentos sociais",
+      "fortes": [
+        "movimentos sociais",
+        "direitos humanos",
+        "direitos sociais",
+        "cidadania",
+        "acao coletiva",
+        "participacao politica",
+        "politicas publicas",
+        "direitos civis",
+        "protesto social",
+        "feminismo"
+      ],
+      "apoio": [
+        "direito",
+        "direitos",
+        "participacao",
+        "sociedade",
+        "civil",
+        "igualdade",
+        "democracia",
+        "reivindicacao"
+      ]
+    },
+    "sociologia.poder": {
+      "disciplina": "sociologia",
+      "label": "Poder, Estado e instituições",
+      "fortes": [
+        "controle social",
+        "dominacao",
+        "legitimidade",
+        "estado moderno",
+        "instituicoes sociais",
+        "coercao",
+        "autoridade",
+        "contrato social",
+        "weber",
+        "durkheim",
+        "marx",
+        "foucault",
+        "poder disciplinar",
+        "vigilancia",
+        "sociedade disciplinar",
+        "ilegalidades"
+      ],
+      "apoio": [
+        "poder",
+        "estado",
+        "sociedade",
+        "normas",
+        "politica",
+        "governo",
+        "instituicoes",
+        "autoridade"
+      ]
+    },
+    "filosofia.etica": {
+      "disciplina": "filosofia",
+      "label": "Ética e moral",
+      "fortes": [
+        "etica",
+        "virtude",
+        "imperativo categorico",
+        "utilitarismo",
+        "deontologia",
+        "hedonismo",
+        "autonomia moral",
+        "filosofia moral"
+      ],
+      "apoio": [
+        "moral",
+        "bem",
+        "dever",
+        "justica",
+        "liberdade",
+        "responsabilidade",
+        "felicidade"
+      ]
+    },
+    "filosofia.politica": {
+      "disciplina": "filosofia",
+      "label": "Filosofia política",
+      "fortes": [
+        "contrato social",
+        "estado de natureza",
+        "hobb*",
+        "rousseau",
+        "locke",
+        "maquiavel",
+        "filosofia politica",
+        "justica distributiva"
+      ],
+      "apoio": [
+        "poder",
+        "liberdade",
+        "justica",
+        "estado",
+        "politica",
+        "soberania",
+        "governo",
+        "direitos"
+      ]
+    },
+    "filosofia.conhecimento": {
+      "disciplina": "filosofia",
+      "label": "Epistemologia e ciência",
+      "fortes": [
+        "epistemolog*",
+        "racionalismo",
+        "empirismo",
+        "ceticismo",
+        "metodo cientifico",
+        "teoria do conhecimento",
+        "descartes",
+        "kant",
+        "popper",
+        "conhecimento cientifico"
+      ],
+      "apoio": [
+        "conhecimento",
+        "verdade",
+        "razao",
+        "experiencia",
+        "metodo",
+        "ciencia",
+        "evidencia"
+      ]
+    },
+    "filosofia.antiga_filo": {
+      "disciplina": "filosofia",
+      "label": "Filosofia antiga e clássica",
+      "fortes": [
+        "socrates",
+        "platao",
+        "aristoteles",
+        "sofist*",
+        "estoicismo",
+        "epicurismo",
+        "mito da caverna",
+        "filosofia grega"
+      ],
+      "apoio": [
+        "filosofia",
+        "razao",
+        "logos",
+        "virtude",
+        "grego",
+        "polis"
+      ]
+    },
+    "filosofia.contemp_filo": {
+      "disciplina": "filosofia",
+      "label": "Filosofia moderna e contemporânea",
+      "fortes": [
+        "existencialismo",
+        "fenomenologia",
+        "hegel",
+        "heidegger",
+        "sartre",
+        "simone de beauvoir",
+        "escola de frankfurt",
+        "filosofia contemporanea",
+        "filosofia moderna",
+        "nietzsche"
+      ],
+      "apoio": [
+        "filosofia",
+        "existencia",
+        "razao",
+        "sujeito",
+        "dialetica",
+        "liberdade"
+      ]
+    },
+    "biologia.ecologia": {
+      "disciplina": "biologia",
+      "label": "Ecologia e relações ecológicas",
+      "fortes": [
+        "cadeia alimentar",
+        "teia alimentar",
+        "nivel trofico",
+        "ecossistema",
+        "sucessao ecologica",
+        "nicho ecologico",
+        "biomagnificacao",
+        "relacao ecologica",
+        "mutualismo",
+        "predacao",
+        "competicao interespecifica"
+      ],
+      "apoio": [
+        "especie",
+        "populacao",
+        "organismo",
+        "ambiente",
+        "predador",
+        "biodiversidade",
+        "produtor",
+        "consumidor"
+      ]
+    },
+    "biologia.genetica": {
+      "disciplina": "biologia",
+      "label": "Genética e biotecnologia",
+      "fortes": [
+        "genet*",
+        "dna",
+        "rna",
+        "hereditariedade",
+        "alelo",
+        "genotipo",
+        "fenotipo",
+        "transgenico",
+        "cromossomo",
+        "heranca genetica",
+        "mutacao",
+        "clonagem",
+        "genoma"
+      ],
+      "apoio": [
+        "gene",
+        "proteina",
+        "heranca",
+        "caracteristica",
+        "individuo",
+        "descendente"
+      ]
+    },
+    "biologia.evolucao": {
+      "disciplina": "biologia",
+      "label": "Evolução e biodiversidade",
+      "fortes": [
+        "selecao natural",
+        "especiacao",
+        "darwin",
+        "ancestral comum",
+        "evolucao biologica",
+        "adaptacao evolutiva",
+        "filogen*",
+        "deriva genetica",
+        "homologia"
+      ],
+      "apoio": [
+        "especie",
+        "evolucao",
+        "adaptacao",
+        "ancestral",
+        "populacao",
+        "ambiente"
+      ]
+    },
+    "biologia.citologia": {
+      "disciplina": "biologia",
+      "label": "Citologia e metabolismo",
+      "fortes": [
+        "mitocondria",
+        "cloroplasto",
+        "membrana plasmatica",
+        "organela",
+        "mitose",
+        "meiose",
+        "respiracao celular",
+        "fotossintese",
+        "atp",
+        "enzima",
+        "metabolismo celular"
+      ],
+      "apoio": [
+        "celula",
+        "celular",
+        "proteina",
+        "glicose",
+        "energia",
+        "oxigenio"
+      ]
+    },
+    "biologia.fisiologia": {
+      "disciplina": "biologia",
+      "label": "Fisiologia humana e saúde",
+      "fortes": [
+        "sistema digestorio",
+        "sistema circulatorio",
+        "sistema respiratorio",
+        "sistema nervoso",
+        "hormonio",
+        "homeostase",
+        "insulina",
+        "nefron",
+        "hemoglobina",
+        "pressao arterial"
+      ],
+      "apoio": [
+        "sangue",
+        "corpo",
+        "orgao",
+        "glandula",
+        "pulmao",
+        "coracao",
+        "digestao",
+        "nutriente",
+        "organismo"
+      ]
+    },
+    "biologia.doencas": {
+      "disciplina": "biologia",
+      "label": "Imunologia, doenças e saúde pública",
+      "fortes": [
+        "vacina*",
+        "anticorpo",
+        "antigeno",
+        "imunolog*",
+        "virus",
+        "bacteria",
+        "parasita",
+        "protozoario",
+        "epidemia",
+        "doenca infecciosa",
+        "vetor de transmissao"
+      ],
+      "apoio": [
+        "doenca",
+        "infeccao",
+        "imunidade",
+        "saude",
+        "microrganismo",
+        "contagio",
+        "prevencao"
+      ]
+    },
+    "biologia.botanica": {
+      "disciplina": "biologia",
+      "label": "Botânica e zoologia",
+      "fortes": [
+        "botanic*",
+        "zoolog*",
+        "tecido vegetal",
+        "xilema",
+        "floema",
+        "estomato",
+        "angiosperma",
+        "gimnosperma",
+        "polinizacao",
+        "vertebrado",
+        "invertebrado",
+        "anfibio"
+      ],
+      "apoio": [
+        "planta",
+        "animal",
+        "flor",
+        "folha",
+        "raiz",
+        "semente",
+        "reproducao",
+        "organismo"
+      ]
+    },
+    "quimica.geral": {
+      "disciplina": "quimica",
+      "label": "Estrutura da matéria e ligações químicas",
+      "fortes": [
+        "ligacao quimica",
+        "ligacao covalente",
+        "ligacao ionica",
+        "estrutura atomica",
+        "tabela periodica",
+        "eletronegatividade",
+        "isotopo",
+        "orbital",
+        "interacao intermolecular"
+      ],
+      "apoio": [
+        "atomo",
+        "molecula",
+        "ion",
+        "elemento",
+        "eletron",
+        "proton",
+        "substancia"
+      ]
+    },
+    "quimica.estequiometria": {
+      "disciplina": "quimica",
+      "label": "Estequiometria e reações",
+      "fortes": [
+        "estequiometr*",
+        "mol",
+        "reagente limitante",
+        "balanceamento",
+        "equacao quimica",
+        "rendimento da reacao",
+        "massa molar"
+      ],
+      "apoio": [
+        "reagente",
+        "produto",
+        "reacao quimica",
+        "massa",
+        "quantidade",
+        "proporcao",
+        "molecula"
+      ]
+    },
+    "quimica.organica": {
+      "disciplina": "quimica",
+      "label": "Química orgânica",
+      "fortes": [
+        "quimica organica",
+        "hidrocarboneto",
+        "grupo funcional",
+        "isomeria",
+        "alcano",
+        "alceno",
+        "alcool",
+        "aldeido",
+        "cetona",
+        "acido carboxilico",
+        "ester",
+        "polimero",
+        "saponificacao"
+      ],
+      "apoio": [
+        "carbono",
+        "cadeia carbonica",
+        "composto organico",
+        "molecula",
+        "estrutura",
+        "alcool",
+        "combustivel"
+      ]
+    },
+    "quimica.solucoes": {
+      "disciplina": "quimica",
+      "label": "Soluções, separação e concentração",
+      "fortes": [
+        "solubilidade",
+        "concentracao molar",
+        "diluicao",
+        "destilacao",
+        "decantacao",
+        "filtracao",
+        "cromatografia",
+        "mistura homogenea",
+        "soluto",
+        "solvente"
+      ],
+      "apoio": [
+        "solucao",
+        "concentracao",
+        "mistura",
+        "volume",
+        "dissolucao",
+        "separacao",
+        "agua"
+      ]
+    },
+    "quimica.equilibrio": {
+      "disciplina": "quimica",
+      "label": "Equilíbrio químico, pH e cinética",
+      "fortes": [
+        "equilibrio quimico",
+        "ph",
+        "constante de equilibrio",
+        "le chatelier",
+        "acido base",
+        "neutralizacao",
+        "velocidade da reacao",
+        "catalisador",
+        "energia de ativacao"
+      ],
+      "apoio": [
+        "acido",
+        "base",
+        "reacao",
+        "concentracao",
+        "temperatura",
+        "equilibrio",
+        "ion"
+      ]
+    },
+    "quimica.eletroquimica": {
+      "disciplina": "quimica",
+      "label": "Eletroquímica e oxirredução",
+      "fortes": [
+        "eletroquim*",
+        "eletrolise",
+        "oxidacao",
+        "reducao",
+        "oxirreducao",
+        "pilha galvanica",
+        "potencial de reducao",
+        "corrosao",
+        "anodo",
+        "catodo"
+      ],
+      "apoio": [
+        "eletron",
+        "eletrodo",
+        "metal",
+        "pilha",
+        "bateria",
+        "ion",
+        "reacao"
+      ]
+    },
+    "quimica.termoquimica": {
+      "disciplina": "quimica",
+      "label": "Termoquímica e combustíveis",
+      "fortes": [
+        "termoquim*",
+        "entalpia",
+        "lei de hess",
+        "reacao exotermica",
+        "reacao endotermica",
+        "poder calorifico",
+        "combustao",
+        "calor de combustao"
+      ],
+      "apoio": [
+        "calor",
+        "energia",
+        "temperatura",
+        "combustivel",
+        "reacao",
+        "liberacao"
+      ]
+    },
+    "fisica.mecanica": {
+      "disciplina": "fisica",
+      "label": "Mecânica e movimento",
+      "fortes": [
+        "cinematic*",
+        "velocidade media",
+        "aceleracao",
+        "segunda lei de newton",
+        "forca resultante",
+        "quantidade de movimento",
+        "impulso",
+        "mecanic*",
+        "energia cinetica",
+        "energia potencial",
+        "trabalho mecanico"
+      ],
+      "apoio": [
+        "velocidade",
+        "forca",
+        "movimento",
+        "massa",
+        "distancia",
+        "tempo",
+        "gravitacao"
+      ]
+    },
+    "fisica.fluidos": {
+      "disciplina": "fisica",
+      "label": "Hidrostática e fluidos",
+      "fortes": [
+        "hidrostatic*",
+        "empuxo",
+        "principio de arquimedes",
+        "principio de pascal",
+        "pressao hidrostatica",
+        "vazao",
+        "pressao atmosferica"
+      ],
+      "apoio": [
+        "fluido",
+        "liquido",
+        "densidade",
+        "pressao",
+        "volume",
+        "agua",
+        "recipiente"
+      ]
+    },
+    "fisica.termologia": {
+      "disciplina": "fisica",
+      "label": "Termologia e termodinâmica",
+      "fortes": [
+        "termolog*",
+        "termodinam*",
+        "calor especifico",
+        "capacidade termica",
+        "dilatacao termica",
+        "equilibrio termico",
+        "conducao termica",
+        "conveccao",
+        "irradiacao",
+        "maquina termica"
+      ],
+      "apoio": [
+        "temperatura",
+        "calor",
+        "energia",
+        "isolante",
+        "transferencia",
+        "gas"
+      ]
+    },
+    "fisica.ondas": {
+      "disciplina": "fisica",
+      "label": "Ondulatória e acústica",
+      "fortes": [
+        "ondulator*",
+        "onda sonora",
+        "comprimento de onda",
+        "frequencia",
+        "efeito doppler",
+        "interferencia",
+        "difracao",
+        "ressonancia",
+        "ultrassom",
+        "acustica"
+      ],
+      "apoio": [
+        "onda",
+        "som",
+        "vibracao",
+        "amplitude",
+        "periodo",
+        "velocidade",
+        "pulso"
+      ]
+    },
+    "fisica.otica": {
+      "disciplina": "fisica",
+      "label": "Óptica",
+      "fortes": [
+        "reflexao da luz",
+        "refracao",
+        "optica",
+        "lente convergente",
+        "lente divergente",
+        "espelho concavo",
+        "espelho convexo",
+        "indice de refracao",
+        "dispersao da luz"
+      ],
+      "apoio": [
+        "luz",
+        "imagem",
+        "lente",
+        "espelho",
+        "cor",
+        "raio luminoso",
+        "foco"
+      ]
+    },
+    "fisica.eletricidade": {
+      "disciplina": "fisica",
+      "label": "Eletricidade e magnetismo",
+      "fortes": [
+        "corrente eletrica",
+        "tensao eletrica",
+        "resistencia eletrica",
+        "circuito eletrico",
+        "lei de ohm",
+        "potencia eletrica",
+        "campo magnetico",
+        "inducao eletromagnetica",
+        "eletromagnet*",
+        "transformador"
+      ],
+      "apoio": [
+        "eletricidade",
+        "eletrico",
+        "corrente",
+        "circuito",
+        "resistor",
+        "voltagem",
+        "campo",
+        "energia",
+        "fio"
+      ]
+    },
+    "fisica.moderna_fis": {
+      "disciplina": "fisica",
+      "label": "Física moderna",
+      "fortes": [
+        "efeito fotoeletrico",
+        "radiacao ionizante",
+        "radioatividade",
+        "fissao nuclear",
+        "fusao nuclear",
+        "decaimento radioativo",
+        "meia vida",
+        "quantica",
+        "relatividade"
+      ],
+      "apoio": [
+        "foton",
+        "atomo",
+        "nucleo",
+        "particula",
+        "radiacao",
+        "energia nuclear"
+      ]
+    },
+    "portugues.interpretacao": {
+      "disciplina": "portugues",
+      "label": "Interpretação e gêneros textuais",
+      "fortes": [
+        "genero textual",
+        "genero discursivo",
+        "efeito de sentido",
+        "estrategia argumentativa",
+        "finalidade comunicativa",
+        "interpretacao de texto",
+        "situacao comunicativa",
+        "funcao da linguagem"
+      ],
+      "apoio": [
+        "texto",
+        "linguagem",
+        "discurso",
+        "autor",
+        "leitor",
+        "sentido",
+        "mensagem",
+        "argumento"
+      ]
+    },
+    "portugues.gramatica": {
+      "disciplina": "portugues",
+      "label": "Gramática e variação linguística",
+      "fortes": [
+        "variacao linguistica",
+        "norma padrao",
+        "preconceito linguistico",
+        "coesao",
+        "coerencia",
+        "concordancia",
+        "regencia",
+        "pronome",
+        "conectivo",
+        "classe gramatical",
+        "registro linguistico"
+      ],
+      "apoio": [
+        "lingua",
+        "gramatica",
+        "linguagem",
+        "palavra",
+        "expressao",
+        "frase",
+        "vocabul*",
+        "sintaxe"
+      ]
+    },
+    "portugues.retorica": {
+      "disciplina": "portugues",
+      "label": "Figuras de linguagem e argumentação",
+      "fortes": [
+        "figura de linguagem",
+        "metafora",
+        "ironia",
+        "antitese",
+        "metonimia",
+        "hiperbole",
+        "argumentacao",
+        "persuasao",
+        "intertextualidade"
+      ],
+      "apoio": [
+        "sentido",
+        "texto",
+        "discurso",
+        "efeito",
+        "estrategia",
+        "critica",
+        "mensagem"
+      ]
+    },
+    "literatura.escolas": {
+      "disciplina": "literatura",
+      "label": "Escolas literárias e contexto histórico",
+      "fortes": [
+        "modernismo",
+        "romantismo",
+        "realismo",
+        "naturalismo",
+        "barroco",
+        "arcadismo",
+        "simbolismo",
+        "parnasianismo",
+        "literatura brasileira",
+        "movimento literario",
+        "escola literaria"
+      ],
+      "apoio": [
+        "literatura",
+        "poema",
+        "obra",
+        "escritor",
+        "poeta",
+        "epoca",
+        "estetica"
+      ]
+    },
+    "literatura.poesia": {
+      "disciplina": "literatura",
+      "label": "Poesia e prosa literária",
+      "fortes": [
+        "eu lirico",
+        "poesia",
+        "poema",
+        "verso",
+        "estrofe",
+        "narrador",
+        "personagem literario",
+        "conto",
+        "romance",
+        "cronica literaria",
+        "texto literario"
+      ],
+      "apoio": [
+        "narrativa",
+        "literatura",
+        "poeta",
+        "personagem",
+        "obra",
+        "ficcao",
+        "ritmo"
+      ]
+    },
+    "artes.visuais": {
+      "disciplina": "artes",
+      "label": "Artes visuais, patrimônio e estética",
+      "fortes": [
+        "arte contemporanea",
+        "artes visuais",
+        "artista plastico",
+        "pintura",
+        "escultura",
+        "instalacao artistica",
+        "estetica",
+        "expressionismo",
+        "cubismo",
+        "surrealismo",
+        "obra de arte"
+      ],
+      "apoio": [
+        "arte",
+        "artista",
+        "museu",
+        "imagem",
+        "patrimonio",
+        "composicao",
+        "representacao"
+      ]
+    },
+    "artes.performance": {
+      "disciplina": "artes",
+      "label": "Música, teatro, dança e performance",
+      "fortes": [
+        "musica",
+        "teatro",
+        "danca",
+        "coreografia",
+        "performance",
+        "expressao corporal",
+        "manifestacao artistica"
+      ],
+      "apoio": [
+        "arte",
+        "ritmo",
+        "corpo",
+        "palco",
+        "espetaculo",
+        "artista",
+        "som"
+      ]
+    },
+    "educacao_fisica.corpo": {
+      "disciplina": "educacao_fisica",
+      "label": "Corpo, esporte e práticas corporais",
+      "fortes": [
+        "praticas corporais",
+        "atividade fisica",
+        "esporte",
+        "desporto",
+        "exercicio fisico",
+        "sedentarismo",
+        "educacao fisica",
+        "modalidade esportiva",
+        "treinamento fisico",
+        "jogos olimpicos"
+      ],
+      "apoio": [
+        "corpo",
+        "saude",
+        "movimento",
+        "atleta",
+        "competicao",
+        "treino",
+        "lazer"
+      ]
+    },
+    "ingles.leitura_ingles": {
+      "disciplina": "ingles",
+      "label": "Leitura e interpretação em inglês",
+      "fortes": [],
+      "apoio": []
+    },
+    "espanhol.leitura_espanhol": {
+      "disciplina": "espanhol",
+      "label": "Leitura e interpretação em espanhol",
+      "fortes": [],
+      "apoio": []
+    },
+    "comunicacao.midia": {
+      "disciplina": "comunicacao",
+      "label": "Comunicação, tecnologias e mídia",
+      "fortes": [
+        "rede social",
+        "midia digital",
+        "comunicacao digital",
+        "internet",
+        "tecnologias da informacao",
+        "publicidade",
+        "propaganda",
+        "fake news",
+        "hipertexto",
+        "memes"
+      ],
+      "apoio": [
+        "midia",
+        "comunicacao",
+        "tecnologia",
+        "mensagem",
+        "anuncio",
+        "imagem",
+        "linguagem"
+      ]
+    },
+    "matematica.proporcionalidade": {
+      "disciplina": "matematica",
+      "label": "Razão, proporção e porcentagem",
+      "fortes": [
+        "porcentagem",
+        "percentual",
+        "razao",
+        "proporcao",
+        "regra de tres",
+        "grandezas proporcionais",
+        "escala",
+        "desconto",
+        "acrescimo"
+      ],
+      "apoio": [
+        "por cento",
+        "taxa",
+        "preco",
+        "valor",
+        "quantidade",
+        "proporcional"
+      ]
+    },
+    "matematica.financeira": {
+      "disciplina": "matematica",
+      "label": "Matemática financeira",
+      "fortes": [
+        "juros simples",
+        "juros compostos",
+        "prestacao",
+        "financiamento",
+        "investimento",
+        "taxa de juros",
+        "capital aplicado",
+        "montante"
+      ],
+      "apoio": [
+        "dinheiro",
+        "reais",
+        "valor",
+        "pagamento",
+        "rendimento",
+        "taxa",
+        "parcela",
+        "preco"
+      ]
+    },
+    "matematica.estatistica": {
+      "disciplina": "matematica",
+      "label": "Estatística e leitura de gráficos",
+      "fortes": [
+        "media aritmetica",
+        "mediana",
+        "moda",
+        "desvio padrao",
+        "amplitude",
+        "grafico de barras",
+        "histograma",
+        "frequencia",
+        "estatistica",
+        "media ponderada"
+      ],
+      "apoio": [
+        "tabela",
+        "grafico",
+        "dados",
+        "pesquisa",
+        "media",
+        "distribuicao",
+        "amostra",
+        "frequencia"
+      ]
+    },
+    "matematica.probabilidade": {
+      "disciplina": "matematica",
+      "label": "Probabilidade e combinatória",
+      "fortes": [
+        "probabilidade",
+        "combinatoria",
+        "permutacao",
+        "arranjo",
+        "combinacao",
+        "espaco amostral",
+        "evento aleatorio",
+        "sorteio",
+        "possibilidades"
+      ],
+      "apoio": [
+        "chance",
+        "escolha",
+        "casos",
+        "aleatorio",
+        "dado",
+        "moeda",
+        "ordem"
+      ]
+    },
+    "matematica.geometria_plana": {
+      "disciplina": "matematica",
+      "label": "Geometria plana",
+      "fortes": [
+        "triangulo",
+        "quadrado",
+        "retangulo",
+        "circulo",
+        "circunferencia",
+        "poligono",
+        "teorema de pitagoras",
+        "area do terreno",
+        "semelhanca de triangulos",
+        "perimetro"
+      ],
+      "apoio": [
+        "area",
+        "angulo",
+        "lado",
+        "figura",
+        "diagonal",
+        "raio",
+        "distancia",
+        "medidas"
+      ]
+    },
+    "matematica.geometria_espacial": {
+      "disciplina": "matematica",
+      "label": "Geometria espacial",
+      "fortes": [
+        "cilindro",
+        "cone",
+        "esfera",
+        "prisma",
+        "piramide",
+        "paralelepipedo",
+        "cubo",
+        "volume",
+        "planificacao",
+        "solido geometrico"
+      ],
+      "apoio": [
+        "altura",
+        "raio",
+        "base",
+        "capacidade",
+        "medidas",
+        "dimensao",
+        "area",
+        "litros"
+      ]
+    },
+    "matematica.geometria_analitica": {
+      "disciplina": "matematica",
+      "label": "Geometria analítica e trigonometria",
+      "fortes": [
+        "plano cartesiano",
+        "coordenadas cartesianas",
+        "equacao da reta",
+        "coeficiente angular",
+        "seno",
+        "cosseno",
+        "tangente",
+        "trigonometr*",
+        "distancia entre pontos"
+      ],
+      "apoio": [
+        "angulo",
+        "reta",
+        "coordenada",
+        "grafico",
+        "plano",
+        "triangulo"
+      ]
+    },
+    "matematica.funcoes": {
+      "disciplina": "matematica",
+      "label": "Funções e modelagem",
+      "fortes": [
+        "funcao afim",
+        "funcao quadratica",
+        "funcao exponencial",
+        "funcao logaritmica",
+        "funcao linear",
+        "parabola",
+        "logaritmo",
+        "exponencial",
+        "lei de formacao",
+        "funcao f"
+      ],
+      "apoio": [
+        "funcao",
+        "grafico",
+        "variavel",
+        "formula",
+        "equacao",
+        "taxa de variacao"
+      ]
+    },
+    "matematica.algebra": {
+      "disciplina": "matematica",
+      "label": "Álgebra, equações e sistemas",
+      "fortes": [
+        "equacao",
+        "inequacao",
+        "sistema de equacoes",
+        "polinomio",
+        "expressao algebrica",
+        "incognita",
+        "matriz"
+      ],
+      "apoio": [
+        "variavel",
+        "formula",
+        "valor",
+        "solucao",
+        "sequencia",
+        "termo"
+      ]
+    },
+    "matematica.sequencias": {
+      "disciplina": "matematica",
+      "label": "Sequências e progressões",
+      "fortes": [
+        "progressao aritmetica",
+        "progressao geometrica",
+        "sequencia numerica",
+        "termo geral",
+        "padrao numerico"
+      ],
+      "apoio": [
+        "sequencia",
+        "termo",
+        "razao",
+        "padrao",
+        "regularidade"
+      ]
+    },
+    "matematica.medidas": {
+      "disciplina": "matematica",
+      "label": "Grandezas, unidades e escalas",
+      "fortes": [
+        "unidade de medida",
+        "conversao de unidades",
+        "quilometro",
+        "centimetro",
+        "metro quadrado",
+        "metro cubico",
+        "mililitro",
+        "litro",
+        "hectare",
+        "quilograma"
+      ],
+      "apoio": [
+        "medida",
+        "distancia",
+        "comprimento",
+        "capacidade",
+        "massa",
+        "volume",
+        "escala",
+        "tempo"
+      ]
+    },
+    "matematica.aritmetica": {
+      "disciplina": "matematica",
+      "label": "Números e aritmética",
+      "fortes": [
+        "numero inteiro",
+        "numero primo",
+        "divisibilidade",
+        "minimo multiplo comum",
+        "maximo divisor comum",
+        "fracao",
+        "notacao cientifica",
+        "potenciacao",
+        "radiciacao"
+      ],
+      "apoio": [
+        "numero",
+        "inteiro",
+        "fracao",
+        "decimal",
+        "algarismo",
+        "divisor",
+        "resto"
+      ]
+    }
+  }
+}
