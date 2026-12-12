@@ -128,3 +128,31 @@ PYTHONPATH=src python -m enem_v2.booklet --anos 2023 2025 --saida output/caderno
 ### Auditoria de cadernos concluída
 
 Inventário oficial de [485 PDFs de provas e 341 gabaritos](dados/v2-cadernos/indice.json), de 2009 a 2026. Foram detectadas 370 ocorrências nos dois pilotos azuis de cada edição; 350 referências de item foram conferidas pela posição oficial e gabarito. O portal oferece link direto à página do PDF quando o vínculo existe. O conteúdo literal continua em revisão.
+
+### Portal do professor (v2)
+
+A interface em `site/v2/` usa os JSON agregados do INEP e os vínculos
+de conteúdo conferidos por vetor de gabaritos. O professor pode comparar
+as curvas observadas por alternativa e a CCI teórica, selecionar e ordenar
+itens, editar localmente os campos e gerar DOCX, PDF, TXT, TSV e SQLite.
+Os itens sem texto completo ficam identificados como pendentes; não são
+inventados enunciados ou frequências. A média de b na escala ENEM é um
+indicador de dificuldade, não uma nota TRI de aluno.
+
+**Build e desenvolvimento:** Node 22+, Python 3.12+, fontes DejaVu,
+`npm install`, `npm test`, `npm run build`, `python -m http.server 8000
+--directory dist`. Abra `http://localhost:8000/v2/`. Os dados são lidos
+dos branches públicos `data/microdados-v2`, `content/microdados-v2` e
+`codex/microdados-v2` (catálogo e cadernos). As dependências de exportação
+ficam no build, em `v2/vendor/`, com seus avisos de licença.
+
+DOCX tem texto, alternativas e figuras editáveis, exceto recortes
+fac-similares; PDF é um arquivo real, com fonte equivalente incorporada.
+Cópia rica para editores de texto depende do suporte do navegador.
+A seleção e as correções ficam armazenadas no dispositivo. Os TSV do
+pacote conservam a ordem, IDs, parâmetros, contagens, denominadores e
+gabarito; o modelo de respostas possui somente cabeçalho. O dashboard de
+turma ainda não foi implementado e não recebe dados de alunos.
+
+A rotina `ENEM v2 - Portal do professor` testa o site e gera um artefato
+estático para hospedagem. A etapa de publicação usa GitHub Pages.

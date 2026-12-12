@@ -1,47 +1,123 @@
-"""Teste de navegação no portal com o dataset oficial de 2023."""
+"""Fluxo real: catálogo INEP, questão estruturada, curvas, prova e exportação."""
 import json
-import os
+import sqlite3
+import tempfile
+import zipfile
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
+from pypdf import PdfReader
 
 class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self,*args):pass
+    def log_message(self, *args):
+        pass
 
-server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
-Thread(target=server.serve_forever,daemon=True).start()
-root='http://127.0.0.1:'+str(server.server_port)
-cfg={'data':root+'/fixtures/dados/v2','reference':root+'/dados/v2-referencia','booklets':root+'/dados/v2-cadernos'}
-with sync_playwright() as p:
-    browser=p.chromium.launch(args=['--no-sandbox','--disable-dev-shm-usage'])
-    page=browser.new_page(viewport={'width':1440,'height':1240},device_scale_factor=1)
-    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+Thread(target=server.serve_forever, daemon=True).start()
+root = 'http://127.0.0.1:' + str(server.server_port)
+cfg = {'data': root+'/fixtures/dados/v2', 'reference': root+'/dados/v2-referencia',
+       'booklets': root+'/dados/v2-cadernos', 'content': root+'/content-fixtures/dados/v2-conteudo'}
+with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
+    browser = p.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage'])
+    page = browser.new_page(viewport={'width': 1440, 'height': 1100}, device_scale_factor=1)
+    page.set_default_timeout(30000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script('window.ENEM_V2_CONFIG='+json.dumps(cfg))
-    page.goto(root+'/site/v2/index.html')
-    page.wait_for_selector('#detail:not([hidden])')
-    page.select_option('#ano','2023')
-    page.wait_for_function("document.getElementById('question-label').textContent.includes('2023')")
-    page.select_option('#area','CH')
-    page.select_option('#item','141350')
-    page.wait_for_function("document.getElementById('qid').textContent.includes('141350')")
-    page.select_option('#faixa','1');page.fill('#nota','729')
-    assert '59,6%' in page.locator('#band').inner_text()
-    assert '433' in page.locator('#band-n').inner_text()
-    page.fill('#nota','750')
-    assert '72,9%' in page.locator('#band').inner_text()
-    page.wait_for_function("document.getElementById('source-link').textContent.includes('Abrir questão')")
-    print('Faixas 729/750, referência PDF e contagens verificadas')
-    page.select_option('#ano','2025');page.wait_for_function("document.getElementById('question-label').textContent.includes('2025')")
-    if not page.locator('#status').inner_text().startswith('BASE INTEGRAL VALIDADA'):
-        assert 'REFERÊNCIA' in page.locator('#status').inner_text()
-        assert '—' in page.locator('#band').inner_text()
-    mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+
+    def query(item):
+        page.locator('#search').fill(item)
+        page.locator('#question-list .q-main').first.click()
+        expect(page.locator('#detail-info')).to_contain_text(item)
+        expect(page.locator('#content-status')).to_have_text('Texto editável', timeout=60000)
+
+    def download(selector, extension):
+        with page.expect_download(timeout=90000) as download_info:
+            page.locator(selector).click()
+        obj = download_info.value
+        assert obj.suggested_filename.endswith(extension), obj.suggested_filename
+        path = Path(folder) / obj.suggested_filename
+        obj.save_as(path)
+        return path
+
+    page.goto(root+'/dist/v2/index.html')
+    expect(page.locator('#year')).to_have_value('2023')
+    page.locator('#area').select_option('CH')
+    query('141350')
+    expect(page.locator('#detail-id')).to_have_text('Questão 81')
+    page.locator('[data-detail-tab=stats]').click()
+    page.locator('#curve-width').select_option('1')
+    page.locator('#curve-note').fill('729')
+    expect(page.locator('#band-grid')).to_contain_text('59,6%')
+    expect(page.locator('#band-n')).to_contain_text('433')
+    page.locator('#curve-note').fill('750')
+    expect(page.locator('#band-grid')).to_contain_text('72,9%')
+    expect(page.locator('#band-n')).to_contain_text('203')
+    print('Curvas reais: 729 e 750 confirmadas', flush=True)
+    page.locator('#detail-add').click()
+    page.locator('[data-detail-tab=question]').click()
+    query('141136')
+    page.locator('#detail-add').click()
+    expect(page.locator('#ready-count')).to_have_text('2/2 com conteúdo')
+    page.get_by_role('button', name='Subir questão').last.click()
+    expect(page.locator('#exam-list li').first).to_contain_text('Q54')
+    page.locator('#open-format').click()
+    page.locator('[data-setting=title]').fill('Avaliação de teste')
+    page.locator('[data-setting=letterCase]').select_option('lower')
+    page.locator('[data-setting=marker]').select_option('({L})')
+    page.locator('[data-setting=keyMode]').select_option('end')
+    expect(page.locator('#document-preview')).to_contain_text('(a)')
+    doc = download('#export-docx', '.docx')
+    pdf = download('#export-pdf', '.pdf')
+    txt = download('#export-txt', '.txt')
+    with zipfile.ZipFile(doc) as z:
+        xml = z.read('word/document.xml').decode()
+        assert '(a)' in xml and 'GABARITO' in xml
+    doc_text = txt.read_text(encoding='utf-8')
+    assert '(a)' in doc_text and 'GABARITO' in doc_text
+    assert doc_text.index('questão 54') < doc_text.index('questão 81')
+    reader = PdfReader(pdf)
+    assert reader.pages
+    assert '(a)' in ''.join(page.extract_text() for page in reader.pages)
+    print('DOCX, PDF, TXT válidos e seleção reordenada', flush=True)
+    page.locator('[data-close=format-dialog]').click()
+    page.locator('#open-data').click()
+    page.locator('#data-width').select_option('1')
+    db = download('#download-sqlite', '.sqlite')
+    data = download('#download-pack', '.zip')
+    sheet = download('[data-tsv="respostas-modelo.tsv"]', '.tsv')
+    with sqlite3.connect(db) as con:
+        assert con.execute('select co_item from questoes order by ordem').fetchall() == [(141136,), (141350,)]
+        assert con.execute('select count(*) from curvas').fetchone()[0] > 0
+        assert con.execute('select count(*) from respostas').fetchone()[0] == 0
+    with zipfile.ZipFile(data) as z:
+        assert {'questoes.tsv','curvas.tsv','gabarito.tsv','respostas-modelo.tsv','metadados.json'} <= set(z.namelist())
+    assert sheet.read_text(encoding='utf-8-sig').strip() == 'id_aluno\tQ01\tQ02'
+    print('SQLite, TSV e pacote ZIP em ordem, sem dados individuais', flush=True)
+    page.locator('[data-close=data-dialog]').click()
+    page.reload()
+    expect(page.locator('#ready-count')).to_have_text('2/2 com conteúdo', timeout=60000)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    print('Seleção restaurada após recarregar', flush=True)
+
+    mobile = browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     mobile.add_init_script('window.ENEM_V2_CONFIG='+json.dumps(cfg))
-    mobile.goto(root+'/site/v2/index.html')
-    mobile.wait_for_selector('#detail:not([hidden])')
+    mobile.on('pageerror', lambda e: errors.append(str(e)))
+    mobile.goto(root+'/dist/v2/index.html')
+    expect(mobile.locator('#year')).to_have_value('2023')
+    mobile.locator('#search').fill('141350')
+    mobile.locator('#question-list .q-main').first.click()
+    expect(mobile.locator('#detail-content')).to_be_visible()
+    expect(mobile.locator('#content-status')).to_have_text('Texto editável', timeout=60000)
+    assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    mobile.locator('#detail-add').click()
+    mobile.locator('[data-mobile=exam]').click()
+    expect(mobile.locator('#ready-count')).to_have_text('1/1 com conteúdo')
+    mobile.locator('#open-format').click()
+    expect(mobile.locator('#format-dialog')).to_be_visible()
     assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors
-    print('Navegação, fontes e viewport mobile OK')
+    print('Mobile, navegação e formatação verificados', flush=True)
     browser.close()
 server.shutdown()
