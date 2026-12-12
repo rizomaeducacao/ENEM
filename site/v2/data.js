@@ -7,7 +7,8 @@ export const roots={
  data:config.data||raw+"data/microdados-v2/dados/v2",
  reference:config.reference||raw+"codex/microdados-v2/dados/v2-referencia",
  booklets:config.booklets||raw+"codex/microdados-v2/dados/v2-cadernos",
- content:config.content||raw+"content/microdados-v2/dados/v2-conteudo"
+ content:config.content||raw+"content/microdados-v2/dados/v2-conteudo",
+ topics:config.topics||raw+"content/microdados-v2/dados/v2-assuntos"
 };
 export const PROOFS="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos";
 const memo=new Map();
@@ -35,6 +36,9 @@ export function examMetrics(items,nota=600){
  return {count:items.length,bCount:b.length,bMean:mean(b),bMin:b.length?Math.min(...b):null,bMax:b.length?Math.max(...b):null,aMean:mean(a),accuracy:mean(acc),accuracyCount:acc.length,probability:mean(prob),probabilityCount:prob.length,groups};
 }
 let overview;
+export async function getTaxonomy(){return await json(roots.topics+"/taxonomia.json",{optional:true})||{disciplinas:{},assuntos:{}}}
+async function getYearTopics(year){return json(roots.topics+"/"+year+".json",{optional:true})}
+export async function getItemTopics(q){if(q.topicInfo)return q.topicInfo;return (await getYearTopics(q.ano))?.itens?.[q.area+"/"+q.id]||null}
 export async function getOverview(){
  if(overview)return overview;
  const [o,r,c]=await Promise.all([json(roots.data+"/indice.json",{optional:true}),json(roots.reference+"/indice.json",{optional:true}),json(roots.content+"/indice.json",{optional:true})]);
@@ -44,9 +48,9 @@ export async function getOverview(){
 }
 export async function loadYear(year){
  const o=await getOverview(),official=o.official.some(x=>x.ano===year);
- const [index,pdf,c]=await Promise.all([json((official?roots.data:roots.reference)+"/"+year+(official?"/indice.json":".json")),json(roots.booklets+"/"+year+".json",{optional:true}),json(roots.content+"/"+year+".json",{optional:true})]);
+ const [index,pdf,c,topics]=await Promise.all([json((official?roots.data:roots.reference)+"/"+year+(official?"/indice.json":".json")),json(roots.booklets+"/"+year+".json",{optional:true}),json(roots.content+"/"+year+".json",{optional:true}),getYearTopics(year)]);
  const list=official?Object.entries(index.areas).flatMap(([area,items])=>items.map(x=>({...x,area,ano:year,origem:"inep_download_integral"}))):index.itens.map(x=>refItem(x,year,index.colunas,index.colunas_posicoes));
- return {year,official,list:list.map(q=>({...q,hasContent:!!c?.itens?.[q.area+"/"+q.id]?.length,hasPDF:!!pdf?.referencias_itens?.[q.area+"/"+q.id]?.length,printed:c?.itens?.[q.area+"/"+q.id]?.[0]?.numero_caderno??pdf?.referencias_itens?.[q.area+"/"+q.id]?.[0]?.numero_caderno??null}))};
+ return {year,official,topicsAvailable:!!topics,list:list.map(q=>({...q,topicInfo:topics?.itens?.[q.area+"/"+q.id]||null,hasContent:!!c?.itens?.[q.area+"/"+q.id]?.length,hasPDF:!!pdf?.referencias_itens?.[q.area+"/"+q.id]?.length,printed:c?.itens?.[q.area+"/"+q.id]?.[0]?.numero_caderno??pdf?.referencias_itens?.[q.area+"/"+q.id]?.[0]?.numero_caderno??null}))};
 }
 export async function loadQuestion(q){
  const o=await getOverview(),available=o.official.some(x=>x.ano===q.ano);

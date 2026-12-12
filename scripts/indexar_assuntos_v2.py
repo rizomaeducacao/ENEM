@@ -34,16 +34,18 @@ def hash_word(w):
 
 @lru_cache(maxsize=4096)
 def pattern(s):
-    return re.compile(r"(?<![a-z0-9])"+re.escape(fold(s)).replace(r"\*",r"[a-z0-9]*")+r"(?![a-z0-9])")
+    # Treat common singular/plural forms identically; retain prefix wildcards.
+    phrase=" ".join(w if w.endswith("*") else singular(w) for w in fold(s).split())
+    return re.compile(r"(?<![a-z0-9])"+re.escape(phrase).replace(r"\*",r"[a-z0-9]*")+r"(?![a-z0-9])")
 
 def hits(patterns,text):
     return [p for p in patterns if pattern(p).search(text)]
 
-def classify(area, stem, alternatives, taxonomy, language=None):
+def classify(area, stem, alternatives, taxonomy, language=None, correct=""):
     if area=="LC" and language in ("ingles","english","espanhol","spanish"):
         disc="ingles" if language in ("ingles","english") else "espanhol"
         return [disc],[disc+".leitura_"+disc],"idioma_da_fonte"
-    stem=" ".join(words(stem)); choices=" ".join(words(alternatives))
+    stem=" ".join(singular(w) for w in words(stem)); choices=" ".join(singular(w) for w in words(alternatives)); correct=" ".join(singular(w) for w in words(correct))
     candidates=[]
     for k,t in taxonomy["assuntos"].items():
         disc=t["disciplina"]
@@ -51,11 +53,14 @@ def classify(area, stem, alternatives, taxonomy, language=None):
         if disc in ("ingles","espanhol"): continue
         strong=hits(t["fortes"],stem)
         weak=hits(t["apoio"],stem)
+        correct_strong=hits(t["fortes"],correct)
+        correct_weak=hits(t["apoio"],correct)
         score=4*len(strong)+1.35*len(weak)
-        # Alternatives are weak corroborating evidence, never enough alone.
+        # The verified correct alternative can corroborate the subject, but distractors alone cannot.
+        score+=min(4,2.3*len(correct_strong)+.6*len(correct_weak))
         if score>=2.7:
             score+=min(2.0,.6*len(hits(t["fortes"],choices))+.2*len(hits(t["apoio"],choices)))
-        if score>=4 and (strong or len(weak)>=3):
+        if score>=4 and (strong or len(weak)>=3 or (correct_strong and (weak or len(correct_strong)>=2))):
             candidates.append((score,k,disc))
     candidates.sort(key=lambda a:(-a[0],a[1]))
     chosen=[]
@@ -65,7 +70,7 @@ def classify(area, stem, alternatives, taxonomy, language=None):
             if score>=threshold and len(chosen)<4: chosen.append((k,disc))
     ds=list(dict.fromkeys(disc for _,disc in chosen))
     if area=="MT" and not ds:ds=["matematica"]
-    return ds,[k for k,_ in chosen],"regras_textuais_v1" if chosen else ("area_oficial" if area=="MT" else "sem_classificacao")
+    return ds,[k for k,_ in chosen],"regras_textuais_v2" if chosen else ("area_oficial" if area=="MT" else "sem_classificacao")
 
 def read_maritaca(url):
     with urllib.request.urlopen(url,timeout=60) as stream:
@@ -80,14 +85,17 @@ def get_source(ref,year,root,hf):
         if int(d.get("year",-1))!=year or int(d.get("index",-1))!=int(ref["numero_caderno"]) or d.get("correctAlternative")!=ref["gabarito"]: return None
         stem="\n".join(str(d.get(k) or "") for k in ("context","alternativesIntroduction"))
         alt="\n".join(str(a.get("text") or "") for a in d.get("alternatives",[]))
-        return stem,alt,d.get("language") or ref.get("lingua")
+        correct=next((a.get("text","") for a in d.get("alternatives",[]) if a.get("letter")==ref["gabarito"]),"")
+        return stem,alt,d.get("language") or ref.get("lingua"),correct
     if ref["provider"]=="maritaca-ai":
         url=ref["url"]
         if url not in hf:hf[url]=read_maritaca(url)
         row=hf[url].get(str(ref["record_id"]))
         if not row or str(row.get("label","")).strip().upper()!=ref["gabarito"]:return None
         alt="\n".join(str(a.get("text","") if isinstance(a,dict) else a) for a in row.get("alternatives",[]))
-        return str(row.get("question","")),alt,ref.get("lingua")
+        alternatives=row.get("alternatives",[]);idx="ABCDE".find(ref["gabarito"]);correct=alternatives[idx] if 0<=idx<len(alternatives) else ""
+        if isinstance(correct,dict):correct=correct.get("text","")
+        return str(row.get("question","")),alt,ref.get("lingua"),str(correct)
     return None
 
 def build_year(content,taxonomy,root,hf):
@@ -104,8 +112,8 @@ def build_year(content,taxonomy,root,hf):
                 continue
         if not source:
             errors+=1;continue
-        stem,alt,lang=source
-        ds,ts,method=classify(area,stem,alt,taxonomy,lang)
+        stem,alt,lang,correct=source
+        ds,ts,method=classify(area,stem,alt,taxonomy,lang,correct)
         tokens=sorted({hash_word(w) for w in terms(stem+" "+alt)})
         items[k]={"disciplinas":ds,"assuntos":ts,"metodo":method,"tokens":tokens}
         counts.update(ds);topic_counts.update(ts)

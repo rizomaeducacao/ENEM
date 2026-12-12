@@ -17,7 +17,8 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
 Thread(target=server.serve_forever, daemon=True).start()
 root = 'http://127.0.0.1:' + str(server.server_port)
 cfg = {'data': root+'/fixtures/dados/v2', 'reference': root+'/dados/v2-referencia',
-       'booklets': root+'/dados/v2-cadernos', 'content': root+'/content-fixtures/dados/v2-conteudo'}
+       'booklets': root+'/dados/v2-cadernos', 'content': root+'/content-fixtures/dados/v2-conteudo',
+       'topics': root+'/content-fixtures/dados/v2-assuntos'}
 with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     browser = p.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage'])
     page = browser.new_page(viewport={'width': 1440, 'height': 1100}, device_scale_factor=1)
@@ -44,6 +45,25 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     page.goto(root+'/dist/v2/index.html')
     expect(page.locator('#year')).to_have_value('2023')
     page.locator('#area').select_option('CH')
+    # Search source words, accents, and curricular tags. Check a real source item.
+    expect(page.locator('#topic-status')).to_contain_text('pesquisáveis por texto')
+    page.locator('#search').fill('Foucault')
+    expect(page.locator('#question-list .q-main').filter(has_text='141350')).to_be_visible()
+    page.locator('#search').fill('')
+    page.locator('#discipline').select_option('geografia')
+    page.locator('#topic').select_option('geografia.urbano')
+    expect(page.locator('#question-list .q-main').first).to_be_visible()
+    assert page.locator('#question-list .q-theme').first.inner_text()
+    page.locator('#search').fill('urbanizacao')
+    expect(page.locator('#question-list .q-main').first).to_be_visible()
+    page.locator('#year').select_option('all')
+    expect(page.locator('#bank-status')).to_contain_text('edições carregadas', timeout=90000)
+    expect(page.locator('#question-list .q-main').first).to_be_visible()
+    assert page.locator('#question-list .q-main').count()>2
+    page.locator('#year').select_option('2023')
+    expect(page.locator('#bank-status')).to_contain_text('2023')
+    page.locator('#reset-filters').click()
+    print('Busca por assunto, texto sem acento e todas as edições verificada', flush=True)
     query('141350')
     expect(page.locator('#detail-id')).to_have_text('Questão 81')
     page.locator('[data-detail-tab=stats]').click()
@@ -90,6 +110,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     with sqlite3.connect(db) as con:
         assert con.execute('select co_item from questoes order by ordem').fetchall() == [(141136,), (141350,)]
         assert con.execute('select count(*) from curvas').fetchone()[0] > 0
+        assert con.execute('select assuntos_sugeridos from questoes where co_item=141350').fetchone()[0]
         assert con.execute('select count(*) from respostas').fetchone()[0] == 0
     with zipfile.ZipFile(data) as z:
         assert {'questoes.tsv','curvas.tsv','gabarito.tsv','respostas-modelo.tsv','metadados.json'} <= set(z.namelist())
@@ -106,6 +127,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     mobile.on('pageerror', lambda e: errors.append(str(e)))
     mobile.goto(root+'/dist/v2/index.html')
     expect(mobile.locator('#year')).to_have_value('2023')
+    expect(mobile.locator('#discipline')).to_be_visible()
+    expect(mobile.locator('#topic')).to_be_visible()
     mobile.locator('#search').fill('141350')
     mobile.locator('#question-list .q-main').first.click()
     expect(mobile.locator('#detail-content')).to_be_visible()

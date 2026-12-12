@@ -158,3 +158,25 @@ turma ainda não foi implementado e não recebe dados de alunos.
 
 A rotina `ENEM v2 - Portal do professor` testa o site e gera um artefato
 estático para hospedagem. A etapa opcional de publicação usa GitHub Pages quando habilitado nas configurações do repositório. O portal público acima usa o mesmo build testado (commit f1f11bd07558c4e69f4989f13ce583231b46bf95).
+
+
+#### Busca temática e textual
+
+O portal permite combinar todas as edições ou uma edição específica com área,
+disciplina, assunto, habilidade, dificuldade e palavras presentes no enunciado
+ou alternativas. O índice textual normaliza acentos e plurais comuns, e exige
+todas as palavras significativas; não é busca semântica ou por frase exata.
+As opções apresentam as quantidades no catálogo selecionado. Os assuntos
+podem ser selecionados diretamente nos rótulos de uma questão, e a prova pode
+misturar edições. Os TSV e SQLite incluem identificadores das disciplinas e
+assuntos sugeridos.
+
+A metodologia é interpretativa, não uma classificação oficial do INEP:
+`dados/v2-taxonomia/taxonomia.json` descreve 15 disciplinas e 77 assuntos;
+`scripts/indexar_assuntos_v2.py` atribui temas por critérios textuais
+conservadores, podendo atribuir vários a um item ou abster-se. O índice
+publicado fica no branch `content/microdados-v2`, em `dados/v2-assuntos/`.
+Ele registra tokens normalizados e identificadores de assuntos sem reproduzir
+o conteúdo. A cobertura da busca é explicitada no site; os itens não indexados
+continuam disponíveis por metadados. O fluxo `assuntos-v2.yml` verifica as
+referências da fonte e regenera esse índice em nuvem.
