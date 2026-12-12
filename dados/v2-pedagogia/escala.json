@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "metodo": "minmax_b_por_area",
+  "schema": 2,
+  "metodo": "minmax_b_por_area_e_quintis",
   "anos_validados": [
     2010,
     2011,
@@ -15,23 +15,47 @@
     "CH": {
       "min": 289.432,
       "max": 1614.224,
-      "n": 758
+      "n": 758,
+      "quintis": [
+        527.325,
+        568.086,
+        610.489,
+        665.279
+      ]
     },
     "CN": {
       "min": 319.908,
       "max": 1086.198,
-      "n": 779
+      "n": 779,
+      "quintis": [
+        557.387,
+        610.513,
+        647.732,
+        695.646
+      ]
     },
     "LC": {
       "min": 396.703,
       "max": 920.86,
-      "n": 892
+      "n": 892,
+      "quintis": [
+        503.407,
+        544.728,
+        578.8,
+        624.606
+      ]
     },
     "MT": {
       "min": 374.1,
       "max": 2262.443,
-      "n": 817
+      "n": 817,
+      "quintis": [
+        598.298,
+        657.96,
+        699.011,
+        741.476
+      ]
     }
   },
-  "nota": "Escala pedagógica de 0 a 10 por área, usando mínimo e máximo dos parâmetros b em pontos ENEM de itens não anulados das edições validadas. Não é uma escala oficial de notas, nem percentual de acertos."
+  "nota": "Escala pedagógica de 0 a 10 por área, usando mínimo e máximo dos parâmetros b em pontos ENEM de itens não anulados das edições validadas. As categorias qualitativas usam quintis de b da mesma área. Não é uma escala oficial de notas, nem percentual de acertos."
 }
