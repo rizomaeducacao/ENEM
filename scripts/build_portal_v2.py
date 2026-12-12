@@ -25,6 +25,19 @@ for name, candidates in assets.items():
     if not source:
         raise RuntimeError(f'Dependência ausente: {name}; execute npm install.')
     shutil.copyfile(source, VENDOR / name)
+# Lazy neural model runtime. We do not bundle the 135 MB model itself;
+# the worker retrieves the exact public, pinned revision only when activated.
+neural=VENDOR/'neural';neural.mkdir()
+td=deps/'@huggingface'/'transformers'/'dist'
+module=next((td/name for name in ('transformers.web.min.js','transformers.web.js') if (td/name).is_file()),None)
+if not module:raise RuntimeError('Transformers.js browser runtime ausente')
+shutil.copyfile(module,neural/'transformers.web.min.js')
+for runtime in (td,deps/'onnxruntime-web'/'dist'):
+    if not runtime.is_dir():continue
+    for src in runtime.glob('ort-wasm-simd-threaded*'):
+        if src.is_file() and src.suffix in ('.wasm','.mjs') and src.stat().st_size < 25*1024*1024:
+            shutil.copyfile(src,neural/src.name)
+if not list(neural.glob('*.wasm')):raise RuntimeError('Runtime WASM neural ausente')
 for dirname in ('cmaps', 'standard_fonts', 'wasm'):
     source = deps / 'pdfjs-dist' / dirname
     if source.is_dir():
@@ -40,7 +53,7 @@ for family, file in [('sans', 'DejaVuSans'), ('serif', 'DejaVuSerif')]:
         shutil.copyfile(paths[0], VENDOR / f'{family}-{variant}.ttf')
 licenses = VENDOR / 'licenses'
 licenses.mkdir()
-for package in ('docx', 'pdf-lib', '@pdf-lib/fontkit', 'jszip', 'sql.js', 'pdfjs-dist'):
+for package in ('docx', 'pdf-lib', '@pdf-lib/fontkit', 'jszip', 'sql.js', 'pdfjs-dist', '@huggingface/transformers','onnxruntime-web'):
     for p in (deps / package).iterdir():
         if p.is_file() and p.name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE')):
             shutil.copyfile(p, licenses / (package.replace('/', '-') + '-' + p.name))

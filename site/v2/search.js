@@ -8,7 +8,7 @@ export function hashWord(w){let h=2166136261;for(let i=0;i<w.length;i++)h=Math.i
 function includesSorted(a,n){let l=0,r=a.length;while(l<r){const m=(l+r)>>>1;if(a[m]<n)l=m+1;else r=m}return a[l]===n}
 export function topicLabels(q,tax){return (q.topicInfo?.assuntos||[]).map(k=>({id:k,...tax?.assuntos?.[k]})).filter(t=>t.label)}
 export function disciplineLabels(q,tax){return (q.topicInfo?.disciplinas||[]).map(k=>tax?.disciplinas?.[k]?.label).filter(Boolean)}
-export function searchScore(q,query,tax,localContent){
+export function searchScore(q,query,tax,localContent,skillDescription){
  const t=fold(query).trim();if(!t)return 1;
  const h=/^h(?:abilidade\s*)?0*(\d+)$/.exec(t);
  if(h)return Number(h[1])===q.habilidade?100:0;
@@ -17,9 +17,10 @@ export function searchScore(q,query,tax,localContent){
  const tokens=terms(t);if(!tokens.length)return 1;
  const thematic=new Set(terms([...disciplineLabels(q,tax),...topicLabels(q,tax).map(x=>x.label)].join(" ")));
  const local=localContent?new Set(terms([localContent.texto_base,localContent.comando,...Object.values(localContent.alternativas||{})].join(" "))):null;
- const indexed=q.topicInfo?.tokens||[];let score=0;
- for(const w of tokens){const inTheme=thematic.has(w),inText=(local?.has(w)||includesSorted(indexed,hashWord(w)));if(!inTheme&&!inText)return 0;score+=(inTheme?5:0)+(inText?3:0)}
- return score;
+ const indexed=q.topicInfo?.tokens||[];let score=0,matched=0;
+ for(const w of tokens){const inTheme=thematic.has(w),inText=(local?.has(w)||includesSorted(indexed,hashWord(w)));if(inTheme||inText){matched++;score+=(inTheme?5:0)+(inText?3:0)}}
+ const skill=new Set(terms(skillDescription));const skillMatches=tokens.filter(w=>skill.has(w)).length;
+ return matched?100*matched/tokens.length+score+(skillMatches===tokens.length?2:0):skillMatches===tokens.length?25+skillMatches:0;
 }
 export function filterTheme(q,discipline,topic){
  const ds=q.topicInfo?.disciplinas||[],ts=q.topicInfo?.assuntos||[];

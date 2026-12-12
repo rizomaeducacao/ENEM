@@ -180,3 +180,33 @@ Ele registra tokens normalizados e identificadores de assuntos sem reproduzir
 o conteúdo. A cobertura da busca é explicitada no site; os itens não indexados
 continuam disponíveis por metadados. O fluxo `assuntos-v2.yml` verifica as
 referências da fonte e regenera esse índice em nuvem.
+
+#### Habilidades, escala pedagógica e dois modos de busca
+
+As 120 habilidades (30 por área) são transcritas da matriz oficial do INEP,
+verificadas contra a publicação institucional de 2009–2010. Cada código H
+tem significado dependente da área. O texto aparece no detalhe e nos filtros.
+
+A dificuldade de 0–10 é `10 × (b_em_pontos_enem − b_min) / (b_max − b_min)`,
+limitada a 0–10. Os extremos são calculados por área a partir dos itens não
+anulados, com parâmetros disponíveis, nas edições validadas do acervo (não
+são notas extremas de candidatos). Níveis muito fácil/fácil/média/difícil/muito
+difícil são quintis do parâmetro b dessa área, para evitar que valores extremos
+distorçam as categorias. As duas medidas são relativas ao acervo e não são
+uma nova escala oficial TRI. Valores de referência não validados são marcados.
+
+Busca por palavras-chave: ordena por proporção de termos significativos
+encontrados no texto e nos temas; correspondências de todos os termos têm
+prioridade. Busca por IA: dois modelos de recuperação de informação, sem
+gerar novas perguntas. O modo contextual leve é um modelo LSA de 96 dimensões
+(TF-IDF + SVD, treinado sobre acervo e taxonomia); o modelo neural é o E5
+multilíngue de 384 dimensões, revisão fixada, embeddings quantizados. O modelo
+neural exige um download inicial de cerca de 135 MB, roda em Web Worker com
+WASM e usa cache do navegador. A consulta permanece no dispositivo. Os
+vetores e métodos são versionados em `content/microdados-v2/dados/`.
+Afinidade não é probabilidade, nível de dificuldade ou verificação temática;
+o professor confere os resultados. A cobertura semântica é a dos conteúdos
+vinculados (2.000 nesta edição do índice).
+
+A exportação TSV/SQLite inclui texto da habilidade, dificuldade normalizada,
+nível e extremos da área.

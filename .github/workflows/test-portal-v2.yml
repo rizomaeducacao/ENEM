@@ -40,6 +40,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
+      - run: python scripts/test_neural_browser.py
   publicar:
     if: github.event.repository.has_pages == true
     needs: navegador

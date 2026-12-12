@@ -8,7 +8,10 @@ export const roots={
  reference:config.reference||raw+"codex/microdados-v2/dados/v2-referencia",
  booklets:config.booklets||raw+"codex/microdados-v2/dados/v2-cadernos",
  content:config.content||raw+"content/microdados-v2/dados/v2-conteudo",
- topics:config.topics||raw+"content/microdados-v2/dados/v2-assuntos"
+ topics:config.topics||raw+"content/microdados-v2/dados/v2-assuntos",
+ pedagogy:config.pedagogy||raw+"content/microdados-v2/dados/v2-pedagogia",
+ semantic:config.semantic||raw+"content/microdados-v2/dados/v2-semantica",
+ semanticLite:config.semanticLite||raw+"content/microdados-v2/dados/v2-semantica-leve"
 };
 export const PROOFS="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos";
 const memo=new Map();
@@ -36,6 +39,7 @@ export function examMetrics(items,nota=600){
  return {count:items.length,bCount:b.length,bMean:mean(b),bMin:b.length?Math.min(...b):null,bMax:b.length?Math.max(...b):null,aMean:mean(a),accuracy:mean(acc),accuracyCount:acc.length,probability:mean(prob),probabilityCount:prob.length,groups};
 }
 let overview;
+export async function getPedagogy(){const [matrix,scale]=await Promise.all([json(roots.pedagogy+"/habilidades.json?v=2",{optional:true}),json(roots.pedagogy+"/escala.json?v=2",{optional:true})]);return {matrix,scale}}
 export async function getTaxonomy(){return await json(roots.topics+"/taxonomia.json",{optional:true})||{disciplinas:{},assuntos:{}}}
 async function getYearTopics(year){return json(roots.topics+"/"+year+".json",{optional:true})}
 export async function getItemTopics(q){if(q.topicInfo)return q.topicInfo;return (await getYearTopics(q.ano))?.itens?.[q.area+"/"+q.id]||null}

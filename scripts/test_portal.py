@@ -18,7 +18,10 @@ Thread(target=server.serve_forever, daemon=True).start()
 root = 'http://127.0.0.1:' + str(server.server_port)
 cfg = {'data': root+'/fixtures/dados/v2', 'reference': root+'/dados/v2-referencia',
        'booklets': root+'/dados/v2-cadernos', 'content': root+'/content-fixtures/dados/v2-conteudo',
-       'topics': root+'/content-fixtures/dados/v2-assuntos'}
+       'topics': root+'/content-fixtures/dados/v2-assuntos',
+       'pedagogy': root+'/content-fixtures/dados/v2-pedagogia',
+       'semantic': root+'/content-fixtures/dados/v2-semantica',
+       'semanticLite': root+'/content-fixtures/dados/v2-semantica-leve'}
 with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     browser = p.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage'])
     page = browser.new_page(viewport={'width': 1440, 'height': 1100}, device_scale_factor=1)
@@ -60,12 +63,32 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     expect(page.locator('#bank-status')).to_contain_text('edições carregadas', timeout=90000)
     expect(page.locator('#question-list .q-main').first).to_be_visible()
     assert page.locator('#question-list .q-main').count()>2
+    page.locator('#reset-filters').click()
+    page.locator('#mode-ai').click()
+    page.locator('#ai-query').fill('Quero uma questão sobre crescimento das cidades, moradia, periferias e desigualdade no espaço urbano')
+    page.locator('#ai-go').click()
+    expect(page.locator('#ai-status')).to_contain_text('resultados por afinidade', timeout=60000)
+    expect(page.locator('#question-list .q-main').first).to_contain_text('Urbanização')
+    expect(page.locator('#question-list .q-semantic').first).to_be_visible()
+    page.locator('#mode-word').click()
+    print('Busca contextual leve com descrição natural e vetores reais confirmada', flush=True)
     page.locator('#year').select_option('2023')
     expect(page.locator('#bank-status')).to_contain_text('2023')
     page.locator('#reset-filters').click()
     print('Busca por assunto, texto sem acento e todas as edições verificada', flush=True)
     query('141350')
     expect(page.locator('#detail-id')).to_have_text('Questão 81')
+    expect(page.locator('#skill-code')).to_have_text('H12')
+    assert len(page.locator('#skill-text').inner_text())>30
+    expect(page.locator('#detail-b')).to_have_text('3,4/10')
+    expect(page.locator('#detail-difficulty-label')).to_have_text('Muito difícil')
+    page.locator('details.advanced summary').click()
+    page.locator('#skill').select_option('CH:12')
+    expect(page.locator('#selected-skill')).to_contain_text('H12')
+    page.locator('#difficulty').select_option('4')
+    expect(page.locator('#question-list .q-main').first).to_contain_text('141350')
+    page.locator('#reset-filters').click()
+    print('120 habilidades, destaque textual, dificuldade e filtros verificados', flush=True)
     page.locator('[data-detail-tab=stats]').click()
     page.locator('#curve-width').select_option('1')
     page.locator('#curve-note').fill('729')
@@ -111,6 +134,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
         assert con.execute('select co_item from questoes order by ordem').fetchall() == [(141136,), (141350,)]
         assert con.execute('select count(*) from curvas').fetchone()[0] > 0
         assert con.execute('select assuntos_sugeridos from questoes where co_item=141350').fetchone()[0]
+        assert con.execute('select habilidade_texto from questoes where co_item=141350').fetchone()[0]
+        assert 3.3 < con.execute('select dificuldade_0_10 from questoes where co_item=141350').fetchone()[0] < 3.5
         assert con.execute('select count(*) from respostas').fetchone()[0] == 0
     with zipfile.ZipFile(data) as z:
         assert {'questoes.tsv','curvas.tsv','gabarito.tsv','respostas-modelo.tsv','metadados.json'} <= set(z.namelist())
@@ -133,6 +158,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     mobile.locator('#question-list .q-main').first.click()
     expect(mobile.locator('#detail-content')).to_be_visible()
     expect(mobile.locator('#content-status')).to_have_text('Texto editável', timeout=60000)
+    expect(mobile.locator('#skill-code')).to_have_text('H12')
+    expect(mobile.locator('#detail-b')).to_have_text('3,4/10')
     assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth')
     mobile.locator('#detail-add').click()
     mobile.locator('[data-mobile=exam]').click()
